@@ -6,8 +6,8 @@
   display_order: 1
   technologies: [Shell, Bash, tmux]
   summary:
-    es: "Lo empecé para tener un tmux que se sintiera mío: personalización visual, widgets de Git, red y sesiones, y una estructura pensada para contribuidores. Hoy lo usa gente de todo el mundo y hay proyectos derivados que lo reconocen como su fuente."
-    en: "I started it to have a tmux that felt like mine: visual customization, Git, network, and session widgets, and a structure built for contributors. Today people all over the world use it, and derivative projects credit it as their source."
+    es: "Empezó como un tmux que se sintiera mío y terminó siendo un proyecto modular: widgets de Git, red y sesiones, documentación y una estructura pensada para contribuidores."
+    en: "It started as a tmux that felt like mine and ended up a modular project: Git, network, and session widgets, documentation, and a structure built for contributors."
   metrics:
     stars: 582
     forks: 159

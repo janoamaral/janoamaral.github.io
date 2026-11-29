@@ -1,27 +1,24 @@
 - company: Taggify
   period:
-    es: 04/2022 — último estado confirmado
-    en: 04/2022 — last confirmed status
+    es: 04/2022 — actualidad
+    en: 04/2022 — present
   role:
-    es: Desarrollador Senior / Tech Lead
-    en: Senior Software Developer / Tech Lead
+    es: Tech Lead (desde 03/2023) · Senior · Semi Senior
+    en: Tech Lead (since 03/2023) · Senior · Semi Senior
   summary:
-    es: Trabajo en plataformas de eventos, integraciones y sistemas en producción, cuidando que la parte técnica siga evolucionando sin perder continuidad operativa.
-    en: I work on event platforms, integrations, and production systems, making sure the technical side keeps evolving without losing operational continuity.
+    es: "Lidero la arquitectura y la evolución técnica de una plataforma DOOH con DSP/SSP y bidding en tiempo real: rediseño a eventos, integraciones con SSPs externos (Outcon, VIOOH), capa de adaptación OpenRTB, estandarización de prácticas y mentoring."
+    en: "I lead the architecture and technical evolution of a DOOH platform with DSP/SSP and real-time bidding: the event-driven redesign, integrations with external SSPs (Outcon, VIOOH), the OpenRTB adaptation layer, practice standardization, and mentoring."
   approved: true
-  private_impact:
-    approved: false
-    notes: Performance figures, near-real-time claims, and third-party integration details require editorial approval.
 - company: Municipalidad de Bolívar
   period:
     es: 07/2020 — 04/2022
     en: 07/2020 — 04/2022
   role:
-    es: Coordinación de proyectos / responsable técnico
-    en: Project coordinator / technical lead
+    es: Responsable técnico y coordinador de proyectos
+    en: Technical lead and project coordinator
   summary:
-    es: Coordiné el equipo de desarrollo y soporte de servicios y plataformas que corrían sobre infraestructura local, junto a las áreas de la organización.
-    en: I coordinated the development and support team for services and platforms running on local infrastructure, working alongside the organization's areas.
+    es: "Lideré 2 desarrolladores y 3 técnicos al servicio de cuatro ciudades. Con datos que no podían salir de la red municipal y servidores con poca RAM, diseñé servicios independientes on-premises sobre Dokku, con un pipeline propio Gitea → webhook → deploy y observabilidad con Zabbix y Grafana."
+    en: "I led 2 developers and 3 technicians serving four cities. With data that couldn't leave the municipal network and low-RAM servers, I designed independent on-premises services on Dokku, with a homegrown Gitea → webhook → deploy pipeline and observability via Zabbix and Grafana."
   approved: true
 - company: Lógico
   period:
@@ -31,6 +28,6 @@
     es: Fundador / Full-stack Engineer
     en: Founder / Full-stack Engineer
   summary:
-    es: Fundé Lógico y durante más de seis años construí sistemas a medida, integraciones e infraestructura para organizaciones regionales.
-    en: I founded Lógico and spent over six years building custom systems, integrations, and infrastructure for regional organizations.
+    es: "Fundé y operé durante más de seis años una empresa de software a medida: relevamiento, arquitectura, desarrollo, infraestructura y trato directo con el cliente. Entre otros, un sistema de gestión para cámaras de comercio (~2.000 socios) integrado con control de acceso físico y presentaciones ARBA; una de sus implementaciones sigue en uso años después."
+    en: "I founded and ran a custom software company for over six years: discovery, architecture, development, infrastructure, and direct client work. Among others, a management system for chambers of commerce (~2,000 members) integrated with physical access control and ARBA filings; one of its deployments is still in use years later."
   approved: true

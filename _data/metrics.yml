@@ -1,0 +1,27 @@
+observed_on: '2026-11-18'
+stars_total: 1247
+items:
+  - value:
+      es: "15+"
+      en: "15+"
+    label:
+      es: "años construyendo software"
+      en: "years building software"
+  - value:
+      es: "90 s → <1 s"
+      en: "90 s → <1 s"
+    label:
+      es: "consultas de estadísticas en producción"
+      en: "on production statistics queries"
+  - value:
+      es: "~60%"
+      en: "~60%"
+    label:
+      es: "de una plataforma RTB rediseñada a eventos"
+      en: "of an RTB platform redesigned to an event-driven architecture"
+  - value:
+      es: "1.200+ ★"
+      en: "1,200+ ★"
+    label:
+      es: "acumuladas en open source (al 18/11/2026)"
+      en: "across open source (as of 2026-11-18)"

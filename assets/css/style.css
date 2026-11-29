@@ -284,6 +284,58 @@ video {
   border: 1px solid var(--border);
 }
 
+.impact-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.metrics-wrap {
+  padding-block: clamp(2rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  border: 1px solid var(--border);
+  background: var(--border);
+}
+
+.metrics-item {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: var(--bg);
+}
+
+.metrics-value {
+  margin: 0 0 0.4rem;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.metrics-label {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.about-list {
+  margin-block: 1rem;
+  padding-left: 1.5rem;
+  list-style-type: disc;
+}
+
+.about-list li {
+  margin-block: 0.6rem;
+}
+
 .impact-item,
 .capability,
 .project-card,
@@ -678,6 +730,10 @@ video {
   .project-grid,
   .article-grid {
     grid-template-columns: 1fr;
+  }
+
+  .metrics-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .post-toc {

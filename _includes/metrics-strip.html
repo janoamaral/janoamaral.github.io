@@ -1,0 +1,8 @@
+<dl class="metrics-strip">
+  {% for item in site.data.metrics.items %}
+    <div class="metrics-item">
+      <dt class="metrics-value">{{ item.value[page.lang] | escape }}</dt>
+      <dd class="metrics-label">{{ item.label[page.lang] }}</dd>
+    </div>
+  {% endfor %}
+</dl>

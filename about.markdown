@@ -2,24 +2,33 @@
 layout: page
 lang: es
 translation: /en/about/
-title: Sobre mí
+title: Sobre mí — Alejandro Amaral
 eyebrow: Alejandro Amaral / Jano
-description: Analista de sistemas, constructor de herramientas y aprendiz permanente desde Bolívar, Argentina.
+description: Tech Lead, arquitecto de sistemas hands-on y constructor de herramientas. Trabajo en remoto desde Bolívar, Argentina.
 permalink: /about/
 ---
 
-## Software que se pueda mantener
+## Del rack al bidder
 
-Soy Alejandro, también conocido como Jano. Llevo más de 15 años construyendo software y trabajando entre arquitectura, backend, infraestructura y liderazgo técnico. Me interesan especialmente los sistemas que sobreviven al primer deployment: límites claros, operación observable y decisiones que el equipo pueda explicar y sostener.
+Soy Alejandro, Jano para casi todos. Empecé armando redes, servidores y soporte; después escribí el software que corría encima; hoy lidero la arquitectura de una plataforma de publicidad programática en tiempo real. Ese recorrido es mi ventaja: sé qué pasa debajo de cada abstracción porque, en algún momento, la instalé yo.
 
-En estos años trabajé en plataformas de producción, sistemas para organizaciones regionales, infraestructura local, integraciones y herramientas de desarrollo. Prefiero contar ese trabajo por el problema, las restricciones y las decisiones, no con una lista de tecnologías sin contexto.
+En más de 15 años fui fundador de mi propia empresa de software, responsable técnico de un municipio de cuatro ciudades y Tech Lead en AdTech. Lo que se repite es el patrón: tomo una restricción incómoda (presupuesto, latencia, datos que no pueden salir de la red, un sistema legacy que nadie quiere tocar) y la convierto en una decisión técnica que se puede defender, sin reescribir lo que no hace falta.
+
+## Cómo trabajo
+
+<ul class="about-list">
+  <li><strong>Decido con trade-offs explícitos.</strong> Si una arquitectura acepta consistencia probabilística, queda dicho y justificado. Si un riesgo no se atiende por presupuesto, queda por escrito.</li>
+  <li><strong>Elijo la herramienta por el requisito.</strong> Go donde cada milisegundo cuenta, TypeScript donde importa más entregar rápido.</li>
+  <li><strong>Prefiero modernizar a reescribir.</strong> Un adaptador bien puesto vale más que un rewrite heroico.</li>
+  <li><strong>Dejo equipos mejores.</strong> Pull requests, convenciones y mentoring no son burocracia: son lo que hace que el sistema sobreviva a las personas.</li>
+</ul>
 
 ## Herramientas y comunidad
 
-El open source es una parte importante de cómo aprendo y comparto. Mantengo proyectos vinculados con tmux, Unix, automatización y entornos reproducibles, y escribo sobre terminales, Linux y la práctica cotidiana de ingeniería.
+Mantengo proyectos open source de tmux, terminal y Unix que usa gente de todo el mundo (Tokyo Night Tmux ronda las 600 estrellas). Escribo sobre terminales, Linux y la práctica cotidiana de ingeniería, y experimento con entornos de desarrollo remotos reproducibles y flujos asistidos por IA.
 
 ## Fuera del trabajo
 
-Vivo en Bolívar, provincia de Buenos Aires. Soy minimalista de corazón, lector de gustos eclécticos y aprendiz de armónica. Disfruto cocinar para mi familia y amigos, especialmente pastas italianas, y prefiero moverme caminando o en bicicleta siempre que puedo.
+Mi forma de trabajar y de vivir se parecen: pocas cosas, bien hechas. Vivo en Bolívar, soy minimalista, lector de gustos eclécticos y aprendiz de armónica. Cocino para mi familia y amigos (pastas italianas, sobre todo) y me muevo caminando o en bicicleta siempre que puedo.
 
 Podés ver mi trabajo en [GitHub](https://github.com/janoamaral) o contactarme por [LinkedIn](https://www.linkedin.com/in/janoamaral/).
