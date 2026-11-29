@@ -7,7 +7,7 @@ Define cómo el sitio presenta de forma bilingue, verificable y accesible la ide
 ## Requirements
 
 ### Requirement: Posicionamiento profesional inmediato
-La homepage MUST identificar a Alejandro Amaral como Software Engineer y Tech Lead con más de 15 años de experiencia, y MUST priorizar su contratación profesional sobre la oferta comercial de Lógico.
+La homepage MUST identificar a Alejandro Amaral como Tech Lead orientado a backend y sistemas distribuidos con más de 15 años de experiencia, y MUST priorizar su contratación profesional sobre la oferta comercial de Lógico.
 
 #### Scenario: Primera vista de la homepage
 - **WHEN** una persona abre la homepage en español o inglés
@@ -40,7 +40,11 @@ La interfaz y el contenido profesional MUST tener versiones editoriales ES y EN 
 - **THEN** el sitio conserva el artículo original y no publica una traducción automática como contenido revisado
 
 ### Requirement: Evidencia laboral publicable
-El sitio MUST publicar únicamente roles, resultados, cifras, nombres y detalles laborales aprobados; cualquier dato pendiente MUST omitirse o mostrarse sin la afirmación sensible.
+El sitio MUST publicar únicamente roles, resultados, cifras, nombres y detalles laborales aprobados por el autor; cualquier dato pendiente MUST omitirse o mostrarse sin la afirmación sensible.
+
+#### Scenario: Claims aprobados en las directrices de reescritura
+- **WHEN** el sitio publica los claims aprobados explícitamente por el autor en las directrices de reescritura (latencia de estadísticas `90 s → <1 s`, rediseño `~60%` a eventos, período `04/2022 — actualidad`, integraciones OpenRTB/SSP y trayectoria de cargos en Taggify)
+- **THEN** se muestran con su contexto de medición y sin presentarse como garantías independientes
 
 #### Scenario: Métrica aprobada
 - **WHEN** una cifra de impacto cuenta con aprobación editorial y de confidencialidad
@@ -51,15 +55,19 @@ El sitio MUST publicar únicamente roles, resultados, cifras, nombres y detalles
 - **THEN** el sitio omite el dato específico y conserva una descripción general verificable o anonimizada
 
 ### Requirement: Experiencia profesional diferenciada
-El sitio MUST distinguir claramente la experiencia de Taggify, Municipalidad de Bolívar y Lógico, con fechas verificadas y sin atribuir trabajo de un empleo a otro.
+El sitio MUST distinguir claramente la experiencia de Taggify, Municipalidad de Bolívar y Lógico, con los períodos aprobados por el autor (incluido `04/2022 — actualidad` para Taggify) y sin atribuir trabajo de un empleo a otro; en la página de experiencia cada rol MUST expandirse con logros verificables y stack confirmado.
 
 #### Scenario: Timeline publicado
 - **WHEN** una persona consulta la experiencia
-- **THEN** ve empleador, rol, período confirmado y aportes aprobados sin mezclar propiedad, clientes ni resultados entre organizaciones
+- **THEN** ve empleador, rol, período aprobado y aportes con contexto y evidencia, sin mezclar propiedad, clientes ni resultados entre organizaciones
 
 #### Scenario: Estado laboral no confirmado
 - **WHEN** la continuidad de un rol no está confirmada al publicar
 - **THEN** el sitio usa la última fecha confirmada y no infiere una relación laboral futura
+
+#### Scenario: Página expandida sin contradecir la landing
+- **WHEN** una persona compara la sección 04 de la landing con la página de experiencia
+- **THEN** los hechos, cifras y fechas coinciden y la página agrega detalle sin contradecir el resumen de la landing
 
 ### Requirement: Catálogo open source verificable
 El catálogo MUST incluir los siete proyectos definidos en el brief, con repositorio exacto, resumen, tecnologías relevantes, estado y métricas solo cuando tengan valor y fecha de observación.
@@ -112,3 +120,78 @@ La experiencia MUST usar una composición editorial industrial original, mantene
 #### Scenario: Origen de activos
 - **WHEN** se incorporan tipografías, diagramas, imágenes o iconos
 - **THEN** son originales o tienen licencia compatible y no copian activos, marca, código ni contenido propietario de Palantir
+
+### Requirement: Voz editorial en primera persona
+Los textos editoriales del sitio MUST estar escritos en primera persona, con tono cálido-profesional, concreto y natural para cada idioma, y MUST evitar titulares tipo eslogan, clichés de marketing y jerga corporativa vacía.
+
+#### Scenario: Homepage en voz propia
+- **WHEN** una persona lee el hero y las intros de sección en español o inglés
+- **THEN** el texto habla en primera persona de decisiones y trabajo reales en lugar de describir en abstracto o usar consignas publicitarias
+
+#### Scenario: Resúmenes de proyectos y experiencia
+- **WHEN** una persona lee las fichas de proyectos OSS o los ítems de experiencia
+- **THEN** cada resumen cuenta qué construyó o hizo el autor, qué problema resuelve y suena a relato propio, no a descripción de catálogo en tercera persona
+
+#### Scenario: Revisión anti-cliché
+- **WHEN** se revisa el copy publicado buscando muletillas de marketing (por ejemplo "apasionado por", "soluciones innovadoras", "sinergia", "guru", "rockstar")
+- **THEN** ninguna superficie editorial ES/EN las contiene y la equivalencia de registro entre idiomas se mantiene
+
+### Requirement: Narrativa de contratación con evidencia
+La voz humana MUST acompañarse de evidencia útil para quien evalúa una contratación: alcance, antigüedad y resultados concretos originados en el knowledge base, sin debilitar las reglas de publicabilidad ya vigentes.
+
+#### Scenario: Seniorio legible por un recruiter
+- **WHEN** una persona recorre hero, experiencia y proyectos
+- **THEN** puede dimensionar los 15+ años de trayectoria y el tipo de sistemas trabajados a partir del propio relato, sin depender de listas de tecnologías sueltas
+
+#### Scenario: Proyecto OSS con contexto propio
+- **WHEN** una persona lee la ficha de un proyecto destacado
+- **THEN** el resumen menciona el problema que el autor se resolvió y qué demuestra el proyecto, usando hechos verificables como la reutilización comunitaria de Tokyo Night Tmux reconocida por proyectos derivados, los objetivos de reproducibilidad de ENIAC o el vínculo de VestaCP Node.js con la operación de hosting de Lógico
+
+#### Scenario: Métricas y claims durante el pass de copy
+- **WHEN** se reescribe cualquier texto que mencione cifras o resultados laborales
+- **THEN** se conservan las fechas de observación de métricas, el estado archivado de Typewriter y la omisión de claims no aprobados exigida por los requisitos existentes
+
+### Requirement: Franja de métricas fechadas
+La homepage MUST presentar una franja de datos verificables alimentada por datos versionados (no hardcodeada en templates), con su fecha de observación visible y funcionando sin JavaScript.
+
+#### Scenario: Datos desde la fuente
+- **WHEN** se renderiza la franja de métricas
+- **THEN** los valores provienen de un archivo de datos con fecha de observación y la cifra de open source es derivable de los repositorios registrados
+
+#### Scenario: Franja accesible
+- **WHEN** una persona navega la franja con lector de pantalla o sin JavaScript
+- **THEN** los pares valor/etiqueta se leen en orden lógico y el layout se degrada a 2x2 en móvil sin desbordes
+
+### Requirement: Roles administrativos en paralelo
+La página de experiencia MUST presentar los roles de administración de sistemas y redes en un bloque aparte, rotulado como ejercido en paralelo con Lógico y la Municipalidad, sin presentar esos períodos como exclusivos ni sumarlos a los roles principales.
+
+#### Scenario: Bloque rotulado
+- **WHEN** una persona consulta la página de experiencia
+- **THEN** los roles administrativos aparecen bajo su propio encabezado con la aclaración de paralelismo, y ningún período se presenta como exclusivo del rol principal simultáneo
+
+#### Scenario: Ítems compactos verificables
+- **WHEN** una persona lee un ítem del bloque de administración
+- **THEN** ve período, organización, cargo y aportes en un solo párrafo, sin cifras ni afirmaciones fuera de lo aprobado
+
+### Requirement: Formación y capacitación proporcionada
+El sitio MUST presentar la formación (diplomatura en ciberseguridad y título profesional de Analista de Sistemas) únicamente en la sección de formación de la página de experiencia, una sección de "Formación" en About y una frase en la tarjeta de plataformas de la landing, sin alterar hero, metadatos, `jobTitle` ni JSON-LD; el temario MUST aparecer como chips de contenido del programa, nunca como credenciales acreditadas por separado ni con aplicación retroactiva a roles previos.
+
+#### Scenario: Diplomatura publicada con denominación exacta
+- **WHEN** una persona consulta la sección de formación
+- **THEN** la diplomatura figura como "Diplomatura en Gestión de la Ciberseguridad: Organización y Control" de la Universidad de Belgrano, 2026, con estado finalizada y aprobada, y en inglés con glosa del nombre y "completed and passed", sin equipararla a posgrado, máster ni certificación
+
+#### Scenario: Temario como contenido del programa
+- **WHEN** una persona lee los chips del temario
+- **THEN** aparecen rotulados como marcos y temas del programa, sin presentarlos como certificaciones ni atribuir su aplicación a Taggify, la Municipalidad u otro rol
+
+#### Scenario: Título profesional acotado a formación
+- **WHEN** una persona busca el título "Analista de Sistemas"
+- **THEN** aparece solo en las secciones de formación (experiencia y about), sin volver a cargos laborales, hero ni metadatos de marca, y sin equipararlo a licenciatura o ingeniería
+
+#### Scenario: Datos pendientes no renderizados
+- **WHEN** faltan institución, fechas, matrícula confirmada o el inventario de certificaciones está vacío
+- **THEN** la plantilla no renderiza placeholders, ni secciones vacías, ni número de matrícula, ni la palabra "matriculado"
+
+#### Scenario: Proporción en superficies de marca
+- **WHEN** una persona recorre hero, franja de datos, impacto y metadatos
+- **THEN** la formación no ocupa ninguno de esos lugares y la landing solo la menciona como frase final de la tarjeta de plataformas
