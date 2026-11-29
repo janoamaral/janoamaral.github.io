@@ -27,6 +27,10 @@ En más de 15 años fui fundador de mi propia empresa de software, responsable t
 
 Mantengo proyectos open source de tmux, terminal y Unix que usa gente de todo el mundo (Tokyo Night Tmux ronda las 600 estrellas). Escribo sobre terminales, Linux y la práctica cotidiana de ingeniería, y experimento con entornos de desarrollo remotos reproducibles y flujos asistidos por IA.
 
+## Formación
+
+Mi título es de Analista de Sistemas. En 2026 completé la Diplomatura en Gestión de la Ciberseguridad: Organización y Control en la Universidad de Belgrano. El programa cubre marcos como ISO/IEC 27001, NIST CSF y CIS Controls, además de análisis de riesgos, respuesta a incidentes y cumplimiento. Complementa mi trabajo en infraestructura y arquitectura con un marco para gestionar riesgo y comunicarlo a dirección.
+
 ## Fuera del trabajo
 
 Mi forma de trabajar y de vivir se parecen: pocas cosas, bien hechas. Vivo en Bolívar, soy minimalista, lector de gustos eclécticos y aprendiz de armónica. Cocino para mi familia y amigos (pastas italianas, sobre todo) y me muevo caminando o en bicicleta siempre que puedo.

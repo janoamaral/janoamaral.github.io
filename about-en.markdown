@@ -27,6 +27,10 @@ Over more than 15 years I've been the founder of my own software company, the te
 
 I maintain open source tmux, terminal, and Unix projects used by people all over the world (Tokyo Night Tmux is closing in on 600 stars). I write about terminals, Linux, and everyday engineering practice, and I experiment with reproducible remote development environments and AI-assisted workflows.
 
+## Education
+
+My degree is in systems analysis (Analista de Sistemas). In 2026 I completed the Diplomatura en Gestión de la Ciberseguridad: Organización y Control at Universidad de Belgrano. The program covers frameworks such as ISO/IEC 27001, NIST CSF, and CIS Controls, along with risk analysis, incident response, and compliance. It complements my infrastructure and architecture work with a framework for managing risk and communicating it to leadership.
+
 ## Beyond work
 
 How I work and how I live look alike: few things, done well. I live in Bolívar, I'm a minimalist, an eclectic reader, and a harmonica learner. I cook for family and friends (Italian pasta, mostly) and I get around on foot or by bike whenever I can.

@@ -27,6 +27,12 @@ article: true
   {% endfor %}
 </div>
 
+<h2>Formación y capacitación</h2>
+
+{% for item in site.data.education.education %}
+  {% include education-item.html item=item %}
+{% endfor %}
+
 <p>¿Querés el detalle de alguno de estos proyectos? Contame qué estás construyendo y lo conversamos.</p>
 
 <div class="hero-actions">
