@@ -176,8 +176,8 @@ video {
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 0.55fr);
-  gap: clamp(3rem, 8vw, 8rem);
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4rem);
   padding-block: clamp(4.5rem, 10vw, 9rem);
   border-bottom: 1px solid var(--border);
 }
@@ -209,7 +209,7 @@ video {
 }
 
 .hero h1 {
-  max-width: 11ch;
+  max-width: 18ch;
   margin-block: 1.5rem;
   font-size: clamp(2.6rem, 6.5vw, 6.5rem);
   text-transform: uppercase;
@@ -229,24 +229,293 @@ video {
   margin-top: 2rem;
 }
 
-.technical-diagram {
-  align-self: end;
+/* Engineering in practice (hero module) */
+.eip {
   border: 1px solid var(--border);
   background: var(--surface);
 }
 
-.technical-diagram svg {
+.eip-panel {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+}
+
+.eip-panel[hidden] {
+  display: none;
+}
+
+.eip-panel:not([hidden]) {
+  animation: eip-panel-in 220ms var(--ease);
+}
+
+.eip-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.eip-module,
+.eip-count,
+.eip-stage-k,
+.eip-stack {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eip-flow {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eip-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 8rem) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+  min-height: 3.1rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+}
+
+.eip-stage + .eip-stage {
+  margin-top: 0.55rem;
+}
+
+.eip-stage + .eip-stage::before {
+  content: "";
+  position: absolute;
+  top: -0.55rem;
+  left: 0.6rem;
+  width: 1px;
+  height: 0.55rem;
+  background: var(--border);
+}
+
+.eip-stage-v {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.eip-stage-out {
+  border-color: var(--accent);
+}
+
+.eip-stage-out .eip-stage-v {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.eip-figure {
+  margin: 0;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.eip-svg {
+  display: block;
   width: 100%;
   height: auto;
 }
 
-.diagram-line {
-  stroke-dasharray: 8 8;
-  animation: signal 8s linear infinite;
+.eip-foot {
+  display: grid;
+  gap: 0.4rem;
 }
 
-@keyframes signal {
-  to { stroke-dashoffset: -64; }
+.eip-stack {
+  margin: 0;
+}
+
+.eip-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  min-height: 4.2rem;
+}
+
+.eip-tabs {
+  display: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.75rem;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.eip[data-enhanced] .eip-tabs {
+  display: grid;
+}
+
+.eip-tab {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease), color 180ms var(--ease);
+}
+
+.eip-tab[aria-selected="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+  color: var(--text);
+}
+
+.eip-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Wide hero row (>900px): the module sits below the hero copy in its own
+   full-width row; stages read left to right with the diagram beside them. */
+@media (min-width: 901px) {
+  .eip-panel {
+    grid-template-areas:
+      "head head"
+      "flow figure"
+      "foot figure";
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: 1.5rem;
+  }
+
+  .eip-head {
+    grid-area: head;
+  }
+
+  .eip-flow {
+    grid-area: flow;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+
+  .eip-figure {
+    grid-area: figure;
+    align-self: start;
+  }
+
+  .eip-foot {
+    grid-area: foot;
+  }
+
+  .eip-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+    min-height: 5.2rem;
+  }
+
+  .eip-stage + .eip-stage {
+    margin-top: 0;
+  }
+
+  .eip-stage + .eip-stage::before {
+    top: 50%;
+    left: -2.5rem;
+    width: 2.5rem;
+    height: 1px;
+  }
+
+  .eip-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* One-shot diagram sequences (≤1.5 s), opacity/transform only */
+.eip-pulse,
+.eip-drop,
+.eip-node,
+.eip-link,
+.eip-bar {
+  transform-box: fill-box;
+}
+
+.eip-panel.is-running .eip-pulse {
+  animation: eip-pulse-in 700ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 200ms);
+}
+
+.eip-panel.is-running .eip-drop {
+  animation: eip-drop-in 500ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 200ms);
+}
+
+.eip-panel.is-running .eip-node {
+  animation: eip-node-in 260ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+  transform-origin: center;
+}
+
+.eip-panel.is-running .eip-link {
+  animation: eip-fade-in 300ms ease both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+.eip-panel.is-running .eip-bar {
+  animation: eip-bar-in 500ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 140ms);
+  transform-origin: left center;
+}
+
+.eip-panel.is-running .eip-qp-slow {
+  animation: eip-travel 900ms ease-in-out both;
+  animation-delay: 0ms;
+}
+
+.eip-panel.is-running .eip-qp-fast {
+  animation: eip-travel 280ms var(--ease) both;
+  animation-delay: 640ms;
+}
+
+@keyframes eip-panel-in {
+  from { opacity: 0.4; transform: translateY(6px); }
+}
+
+@keyframes eip-pulse-in {
+  from { transform: translateX(-76px); opacity: 0; }
+}
+
+@keyframes eip-drop-in {
+  from { transform: translateY(-42px); opacity: 0; }
+}
+
+@keyframes eip-node-in {
+  from { opacity: 0; transform: scale(0.6); }
+}
+
+@keyframes eip-fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes eip-bar-in {
+  from { transform: scaleX(0); }
+}
+
+@keyframes eip-travel {
+  from { transform: translateX(-352px); opacity: 0; }
 }
 
 .section {
@@ -744,7 +1013,7 @@ video {
     gap: 3rem;
   }
 
-  .technical-diagram {
+  .eip {
     max-width: 34rem;
   }
 
@@ -792,6 +1061,33 @@ video {
 
   .site-footer {
     flex-direction: column;
+  }
+
+  .eip-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .eip-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+    min-height: 4.9rem;
+  }
+
+  .eip-desc {
+    min-height: 7.9rem;
+  }
+
+  .eip-stack {
+    min-height: 2.4rem;
+  }
+
+  .eip-stage + .eip-stage::before {
+    top: -0.45rem;
+    height: 0.45rem;
+  }
+
+  .eip-stage + .eip-stage {
+    margin-top: 0.45rem;
   }
 }
 

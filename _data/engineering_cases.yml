@@ -1,0 +1,57 @@
+# Engineering in Practice — hero module cases.
+# Source: engineering-in-practice spec (approved copy, 2026-11-28).
+# Claims match the published experience data and metrics strip; do not add
+# unapproved figures, percentiles, or topology details.
+# Language rule (author-approved): diagram-internal annotations (problem,
+# engineering, outcome, stack) stay in English for both languages, like the
+# previous technical diagram; editorial copy (label, description) is ES/EN.
+# Descriptions are first person per the site's editorial voice requirement.
+cases:
+  - id: distributed-systems
+    label:
+      es: "Sistemas distribuidos"
+      en: "Distributed systems"
+    problem: "Polling-based architecture"
+    engineering: "Event-driven redesign"
+    outcome: "Near real-time propagation"
+    description:
+      es: "Reemplacé la sincronización basada en polling por una arquitectura orientada a eventos para reducir los retrasos de propagación de segundos o minutos a casi tiempo real."
+      en: "I replaced polling-based synchronization with an event-driven architecture to reduce propagation delays from seconds or minutes to near real time."
+    stack: [Go, Apache Kafka, AWS MSK]
+    diagram: event-driven
+  - id: performance
+    label:
+      es: "Ingeniería de performance"
+      en: "Performance engineering"
+    problem: "Analytics timeouts"
+    engineering: "Query & architecture optimization"
+    outcome: "90s → <1s"
+    description:
+      es: "Rediseñé un subsistema legacy de estadísticas y optimicé sus consultas, reduciendo los tiempos de ejecución de unos 90 segundos a menos de un segundo."
+      en: "I redesigned a legacy analytics subsystem and optimized its queries, reducing execution times from roughly 90 seconds to under one second."
+    stack: [SQL, Analytics, Query optimization]
+    diagram: query-path
+  - id: infrastructure
+    label:
+      es: "Infraestructura"
+      en: "Infrastructure"
+    problem: "Fragmented municipal systems"
+    engineering: "Unified platform & infrastructure"
+    outcome: "4 cities supported"
+    description:
+      es: "Coordiné proyectos de software e infraestructura para una municipalidad que abarca cuatro ciudades, incluyendo una plataforma unificada de información y despliegues on-premises."
+      en: "I coordinated software and infrastructure projects for a municipality spanning four cities, including a unified information platform and on-premises deployments."
+    stack: [Linux, Docker, Microservices, On-premises]
+    diagram: platform-nodes
+  - id: systems-integration
+    label:
+      es: "Integración de sistemas"
+      en: "Systems integration"
+    problem: "Incompatible RTB protocols"
+    engineering: "Protocol & audience adapter"
+    outcome: "DSP interoperability"
+    description:
+      es: "Diseñé un adaptador que traduce versiones de OpenRTB y enriquece las solicitudes con datos de audiencia, habilitando la integración con DSPs sin reescribir el SSP legacy."
+      en: "I designed an adapter that translates OpenRTB versions and enriches requests with audience data, enabling DSP integration without rewriting the legacy SSP."
+    stack: [Go, OpenRTB]
+    diagram: protocol-adapter

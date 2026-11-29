@@ -1,0 +1,22 @@
+<svg viewBox="0 0 480 300" role="img" aria-labelledby="eip-qp-title eip-qp-desc" class="eip-svg">
+  <title id="eip-qp-title">{% if page.lang == 'en' %}Query paths compared{% else %}Caminos de consulta comparados{% endif %}</title>
+  <desc id="eip-qp-desc">{% if page.lang == 'en' %}The legacy path crosses a bottleneck; the optimized path keeps execution under one second.{% else %}El camino heredado cruza un cuello de botella; el camino optimizado mantiene la ejecución por debajo del segundo.{% endif %}</desc>
+  <g fill="none" stroke="#373d41">
+    <path d="M20 75H460M20 150H460M20 225H460"/>
+    <path d="M120 20V280M240 20V280M360 20V280"/>
+  </g>
+  <g fill="#a7adb1" font-family="monospace" font-size="11">
+    <text x="48" y="38">LEGACY PATH</text>
+    <text x="48" y="138">OPTIMIZED PATH</text>
+  </g>
+  <path d="M60 70H420" fill="none" stroke="#a7adb1"/>
+  <rect x="180" y="48" width="90" height="44" fill="#171a1d" stroke="#a7adb1"/>
+  <text x="190" y="74" fill="#a7adb1" font-family="monospace" font-size="10">BOTTLENECK</text>
+  <path d="M60 170H420" fill="none" stroke="#e76938" stroke-width="2"/>
+  <circle class="eip-pulse eip-qp-slow" cx="412" cy="70" r="4" fill="#a7adb1"/>
+  <circle class="eip-pulse eip-qp-fast" cx="412" cy="170" r="4" fill="#e76938"/>
+  <rect class="eip-bar" style="--i: 0" x="60" y="240" width="320" height="12" fill="#22262a" stroke="#a7adb1"/>
+  <text x="388" y="251" fill="#a7adb1" font-family="monospace" font-size="11">90s</text>
+  <rect class="eip-bar" style="--i: 5" x="60" y="268" width="24" height="12" fill="#e76938"/>
+  <text x="92" y="279" fill="#e76938" font-family="monospace" font-size="11">&lt;1s</text>
+</svg>

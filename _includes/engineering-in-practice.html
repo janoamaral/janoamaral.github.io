@@ -1,0 +1,105 @@
+{% comment %}
+  Engineering in Practice — hero module.
+  Content source: _data/engineering_cases.yml (single source of truth).
+  Progressive enhancement: all four panels render at build time; case 01 is
+  visible without JavaScript, the tablist stays hidden until the inline script
+  at the end of this include adds data-enhanced to the module root.
+{% endcomment %}
+<div class="eip" data-eip>
+  {% assign eip_cases = site.data.engineering_cases.cases %}
+  {% for item in eip_cases %}
+  <article class="eip-panel" role="tabpanel" id="eip-panel-{{ item.id }}" aria-labelledby="eip-tab-{{ item.id }}"{% unless forloop.first %} hidden{% endunless %}>
+    <header class="eip-head">
+      <span class="eip-module">Engineering in Practice</span>
+      <span class="eip-count">{{ forloop.index | prepend: '0' }} / {{ eip_cases.size | prepend: '0' }}</span>
+    </header>
+    <ol class="eip-flow">
+      <li class="eip-stage">
+        <span class="eip-stage-k">Problem</span>
+        <span class="eip-stage-v">{{ item.problem | escape }}</span>
+      </li>
+      <li class="eip-stage">
+        <span class="eip-stage-k">Engineering</span>
+        <span class="eip-stage-v">{{ item.engineering | escape }}</span>
+      </li>
+      <li class="eip-stage eip-stage-out">
+        <span class="eip-stage-k">Outcome</span>
+        <span class="eip-stage-v">{{ item.outcome | escape }}</span>
+      </li>
+    </ol>
+    <figure class="eip-figure">
+      {% case item.diagram %}
+        {% when 'event-driven' %}{% include eip-diagram-event-driven.html %}
+        {% when 'query-path' %}{% include eip-diagram-query-path.html %}
+        {% when 'platform-nodes' %}{% include eip-diagram-platform-nodes.html %}
+        {% when 'protocol-adapter' %}{% include eip-diagram-protocol-adapter.html %}
+      {% endcase %}
+    </figure>
+    <div class="eip-foot">
+      <p class="eip-stack">{{ item.stack | join: ' / ' | escape }}</p>
+      <p class="eip-desc">{{ item.description[page.lang] | escape }}</p>
+    </div>
+  </article>
+  {% endfor %}
+  <ul class="eip-tabs" role="tablist" aria-label="{% if page.lang == 'en' %}Engineering cases{% else %}Casos de ingeniería{% endif %}">
+    {% for item in eip_cases %}
+    <li>
+      <button class="eip-tab" type="button" role="tab" id="eip-tab-{{ item.id }}" aria-controls="eip-panel-{{ item.id }}"{% if forloop.first %} aria-selected="true" tabindex="0"{% else %} aria-selected="false" tabindex="-1"{% endif %}>{{ item.label[page.lang] | escape }}</button>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="eip-live" aria-live="polite"></p>
+</div>
+<script>
+  (function () {
+    var root = document.querySelector('[data-eip]');
+    if (!root) return;
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    var live = root.querySelector('.eip-live');
+    var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var pad = function (n) { return ('0' + n).slice(-2); };
+
+    function panelOf(tab) {
+      return document.getElementById(tab.getAttribute('aria-controls'));
+    }
+
+    function activate(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        panelOf(t).hidden = !on;
+      });
+      tabs.forEach(function (t) { panelOf(t).classList.remove('is-running'); });
+      if (!reduce || !reduce.matches) {
+        var panel = panelOf(tab);
+        void panel.offsetWidth; /* restart one-shot sequence */
+        panel.classList.add('is-running');
+      }
+      if (live) {
+        var prefix = document.documentElement.lang === 'en' ? 'Case ' : 'Caso ';
+        live.textContent = prefix + pad(tabs.indexOf(tab) + 1) + ' / ' + pad(tabs.length) + ' — ' + tab.textContent;
+      }
+      if (focus) tab.focus();
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () {
+        if (tab.getAttribute('aria-selected') !== 'true') activate(tab, false);
+      });
+      tab.addEventListener('keydown', function (event) {
+        var next = null;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (event.key === 'Home') next = tabs[0];
+        else if (event.key === 'End') next = tabs[tabs.length - 1];
+        if (next) {
+          event.preventDefault();
+          activate(next, true);
+        }
+      });
+    });
+
+    root.setAttribute('data-enhanced', '');
+  })();
+</script>
