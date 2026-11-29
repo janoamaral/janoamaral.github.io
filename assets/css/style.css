@@ -415,6 +415,25 @@ video {
   border-top: 1px solid var(--border);
 }
 
+.experience-highlights {
+  margin-block: 1.25rem;
+  padding-left: 1.4rem;
+  list-style-type: disc;
+}
+
+.experience-highlights li {
+  margin-block: 0.7rem;
+  color: #d4d3cf;
+}
+
+.experience-highlights li::marker {
+  color: var(--accent);
+}
+
+.experience-highlights strong {
+  color: var(--text);
+}
+
 .pagination {
   display: flex;
   flex-wrap: wrap;
@@ -715,6 +734,10 @@ video {
   .contact-grid,
   .post-shell {
     grid-template-columns: 1fr;
+  }
+
+  .experience-highlights {
+    padding-left: 1.1rem;
   }
 
   .hero {

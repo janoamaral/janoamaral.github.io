@@ -1,0 +1,44 @@
+- company: EDP Agro S.A.
+  period:
+    es: 01/2013 — 06/2021
+    en: 01/2013 — 06/2021
+  role:
+    es: SysAdmin
+    en: SysAdmin
+  summary:
+    es: "Planta de cereales en Bolívar y oficinas centrales en Capital Federal. Migré de forma remota 8 servidores físicos a 2 servidores IBM G9, con un esquema de redundancia entre ambas sedes. Implementé monitoreo con Zabbix y Grafana, Nextcloud y la infraestructura de un data lake con Qlik y PostgreSQL, además de redes, enlaces punto a punto y firewalls."
+    en: "A grain plant in Bolívar and head offices in Buenos Aires. I migrated 8 physical servers to 2 IBM G9 servers remotely, with a redundancy scheme between both sites. I implemented monitoring with Zabbix and Grafana, Nextcloud, and the infrastructure for a data lake with Qlik and PostgreSQL, plus networks, point-to-point links, and firewalls."
+  approved: true
+- company: Cámara Comercial de Bolívar
+  period:
+    es: 04/2017 — 06/2022
+    en: 04/2017 — 06/2022
+  role:
+    es: SysAdmin
+    en: SysAdmin
+  summary:
+    es: "Redes, firewalls, servidor y estaciones; Nextcloud; relevamiento, documentación y mejora de la red. Relación distinta de los proyectos de desarrollo que realicé para la misma entidad a través de Lógico."
+    en: "Networks, firewalls, server and workstations; Nextcloud; network surveying, documentation, and improvement. A different relationship from the development projects I did for the same organization through Lógico."
+  approved: true
+- company: Instituto Jesús Sacramentado
+  period:
+    es: 01/2020 — 12/2022
+    en: 01/2020 — 12/2022
+  role:
+    es: SysAdmin
+    en: SysAdmin
+  summary:
+    es: "Administración de la red, firewalls, estaciones y servidor; Nextcloud; relevamiento y documentación de la infraestructura con mejoras."
+    en: "Network administration, firewalls, workstations, and server; Nextcloud; infrastructure surveying and documentation with improvements."
+  approved: true
+- company: Zerouno Soluciones Informáticas
+  period:
+    es: 01/2011 — 07/2014
+    en: 01/2011 — 07/2014
+  role:
+    es: Soporte IT (emprendimiento propio)
+    en: IT support (own business)
+  summary:
+    es: "Venta, instalación y mantenimiento de equipos e impresoras, y soporte a clientes. Mi punto de partida en la profesión."
+    en: "Sales, installation, and maintenance of equipment and printers, and customer support. My starting point in the profession."
+  approved: true

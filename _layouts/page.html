@@ -1,11 +1,12 @@
 ---
 layout: default
 ---
+{% assign page_lead = page.lead | default: page.description %}
 <header class="page-header">
   {% if page.eyebrow %}<div class="eyebrow">{{ page.eyebrow }}</div>{% endif %}
-  <h1 class="page-title">{{ page.title }}</h1>
-  {% if page.description %}<p class="page-lead">{{ page.description }}</p>{% endif %}
+  <h1 class="page-title">{{ page.heading | default: page.title }}</h1>
+  {% if page_lead %}<p class="page-lead">{{ page_lead }}</p>{% endif %}
 </header>
-<div class="page-content article">
+<div class="section page-content{% if page.article %} article{% endif %}">
   {{ content }}
 </div>
