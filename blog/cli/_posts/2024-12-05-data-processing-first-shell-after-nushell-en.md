@@ -1,6 +1,7 @@
 ---
 layout: post
 lang: en
+locale: en
 title: "Data processing first, shell after: Nushell"
 intro: "A couple of years ago I heard about this tool that honestly didn't win me over enough to replace my Zsh. It wasn't until just yesterday that I finally understood its true power: data processing"
 date: 2024-12-05 20:29:02 -0300

@@ -1,6 +1,7 @@
 ---
 layout: post
 lang: en
+locale: en
 title: "Back to basics"
 intro: "After several years of creating blogs with different technologies, I decided to go back to my first love: Jekyll and GitHub Pages."
 date: 2024-08-01 20:29:02 -0300

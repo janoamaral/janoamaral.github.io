@@ -1,6 +1,7 @@
 ---
 layout: post
 lang: en
+locale: en
 title: "Beyond the code: coding for pleasure"
 intro: "Programming for the sake of programming not only sharpens our technical skills, but also rekindles the flame that led us to choose this profession in the first place."
 date: 2024-11-24 20:29:02 -0300

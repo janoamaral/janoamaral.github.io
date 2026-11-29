@@ -1,0 +1,25 @@
+education:
+  - id: diplomatura-ciberseguridad
+    institution: Universidad de Belgrano
+    year: 2026
+    title:
+      es: "Diplomatura en Gestión de la Ciberseguridad: Organización y Control"
+      en: "Diplomatura en Gestión de la Ciberseguridad: Organización y Control (Diploma in Cybersecurity Management: Organization and Control)"
+    status: completed
+    summary:
+      es: "Programa finalizado y aprobado. Cubre gobierno y gestión de la ciberseguridad, análisis y gestión de riesgos, políticas y controles de acceso, respuesta a incidentes y recuperación ante desastres, auditoría y cumplimiento normativo, y seguridad y gobernanza de IA generativa. Complementa mi trayectoria de infraestructura, liderazgo y arquitectura con un marco para gestionar riesgo y comunicarlo a quien decide."
+      en: "Program completed and passed. Covers cybersecurity governance and management, risk analysis and management, access policies and controls, incident response and disaster recovery, auditing and regulatory compliance, and generative AI security and governance. It complements my infrastructure, leadership, and architecture background with a framework for managing risk and communicating it to decision makers."
+    topics: ["ISO/IEC 27001", "NIST CSF", "CIS Controls", "Zero Trust", "FAIR", "MITRE ATT&CK"]
+  - id: analista-de-sistemas
+    kind: professional_degree
+    period_label:
+      es: Formación formal
+      en: Formal education
+    title:
+      es: "Analista de Sistemas"
+      en: "Analista de Sistemas (professional degree in systems analysis, Argentina)"
+    summary:
+      es: "Título profesional."
+      en: "Professional degree."
+
+certifications: []

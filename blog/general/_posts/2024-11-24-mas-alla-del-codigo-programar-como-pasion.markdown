@@ -1,6 +1,7 @@
 ---
 layout: post
 lang: es
+locale: es
 translation: /en/blog/general/2024/11/24/beyond-the-code-coding-for-pleasure.html
 title: "Más allá del código: programar por placer"
 intro: 'Programar por el hecho de programar no solo mejora nuestras habilidades técnicas, sino que también reaviva la llama que nos llevó a elegir esta profesión en primer lugar.'

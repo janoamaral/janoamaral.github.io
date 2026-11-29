@@ -1,68 +1,128 @@
 ---
 layout: default
 ---
-<section class="pb-8 border rounded-md border-slate-300 dark:border-slate-800 p-8 mb-8">
-  <h2 class="font-bold text-3xl mb-4">{% if page.lang == 'en' %}About me{% else %}Sobre mi{% endif %}</h2>
-  {% if page.lang == 'en' %}
-  <p class="mb-4">
-  I'm a systems analyst located in Bolívar, a beautiful small city in
-  Buenos Aires, Argentina. I specialize in helping teams and clients build
-  products from scratch. Over my more than 15 years of career, I've gained
-  solid experience working on tight budgets, building infrastructure, doing
-  DevOps, programming both backend and frontend, and also interacting with
-  clients and end users.
-  </p>
-  <p>
-  But not everything about me is work: I'm a minimalist at heart, an open
-  source lover and a bad harmonica player. I enjoy cooking for my family and
-  friends, Italian pasta being my forte. An avid reader with very eclectic
-  taste in music: from classical music to K/J-Pop and everything in between.
-  Nature-conscious: I don't own a car and prefer walking/cycling, and I avoid
-  plastics whenever I can.
-  </p>
-  {% else %}
-  <p class="mb-4">
-  Soy un analista de sistemas ubicado en Bolívar, 
-  una hermosa ciudad pequeña en Buenos Aires, Argentina. 
-  Me especializo en ayudar a equipos y clientes a construir 
-  productos desde cero. En mis más de 15 años de carrera, 
-  he adquirido una sólida experiencia trabajando con presupuestos ajustados, 
-  construyendo infraestructura, DevOps, programando tanto el backend 
-  como el frontend, y también interactuando con clientes y usuarios finales.
-  </p>
-  <p>
-  Pero no todo en mí es trabajo: soy un minimalista de corazón, amante del 
-  código abierto y mal jugador de armónica. Disfruto cocinando para mi familia 
-  y amigos, siendo las pastas italianas mi fuerte. Lector ávido y con un gusto 
-  musical muy ecléctico: desde la música clásica hasta el K/J-Pop y todo lo demás. 
-  Consciente de la naturaleza: no tengo auto y prefiero caminar/andar en bicicleta, 
-  evito los plásticos siempre que puedo.
-  </p>
-  {% endif %}
+{% include hero.html %}
+
+<section class="metrics-wrap" aria-label="{% if page.lang == 'en' %}Verified data{% else %}Datos verificados{% endif %}">
+  {% include metrics-strip.html %}
 </section>
 
-<h2 class="font-bold text-2xl mb-4">Blog</h2>
-<section class="pb-16 border-b md:border-b-0 dark:border-b-slate-700">
-  {% if page.lang == 'en' %}
-    {% assign posts = site.posts | where: "lang", "en" %}
-  {% else %}
-    {% assign posts = site.posts | where_exp: "post", "post.lang != 'en'" %}
-  {% endif %}
-  {% for post in posts limit:5 %}
-    <a class="p-4 block border rounded-md border-slate-300
-  dark:border-slate-800 overflow-hidden shadow-lg mb-4" href={{post.url}}>
-      <div class="p-4">
-        <small class="text-xs mb-2 block uppercase font-bold">
-          {{post.date | date: "%B %d, %Y"}}
-        </small>
-        <h2 class="font-semibold text-2xl mb-2">
-          {{post.title}}
-        </h2>
-        <p class="mt-4 text-slate-500">
-          {{post.intro | truncatewords: 40 | truncate: 450}}
-        </p>
-        <span class="font-bold text-base mt-4 block">{% if page.lang == 'en' %}Read more{% else %}Leer más{% endif %}</span>
+<section class="section" aria-labelledby="impact-title">
+  <div class="section-heading">
+    <div class="section-number">01 / Engineering impact</div>
+    <div>
+      <h2 id="impact-title" class="section-title">{% if page.lang == 'en' %}Results, not adjectives.{% else %}Resultados, no adjetivos.{% endif %}</h2>
+      <p class="section-intro">{% if page.lang == 'en' %}The decisions that weighed the most in my recent work: what the problem was, what I decided, and what changed.{% else %}Las decisiones que más pesaron en mi trabajo reciente: qué problema había, qué decidí y qué cambió.{% endif %}</p>
+    </div>
+  </div>
+  <div class="impact-grid">
+    <article class="impact-item">
+      <div class="meta">A / Performance</div>
+      <h3>{% if page.lang == 'en' %}From 90-second timeouts to under a second.{% else %}De timeouts de 90 segundos a menos de un segundo.{% endif %}</h3>
+      <p>{% if page.lang == 'en' %}A statistics system designed for a handful of ads degraded as it grew: queries took minutes. I redesigned the service and tuned the queries until response times dropped below a second under the measured conditions.{% else %}Un sistema de estadísticas pensado para pocos anuncios se degradó con el crecimiento: las consultas tardaban minutos. Rediseñé el servicio y optimicé las consultas hasta bajar los tiempos a menos de un segundo en las condiciones medidas.{% endif %}</p>
+    </article>
+    <article class="impact-item">
+      <div class="meta">B / Architecture</div>
+      <h3>{% if page.lang == 'en' %}I redesigned ~60% of a bidding platform to events.{% else %}Rediseñé ~60% de una plataforma de bidding hacia eventos.{% endif %}</h3>
+      <p>{% if page.lang == 'en' %}Per-service polling and caches took anywhere from 10 seconds to several minutes to propagate changes. I moved the flows to an event-driven architecture on Kafka (AWS MSK), with the critical path in Go, local caching, and per-screen rate limiting with token buckets. Consistency is probabilistic by design: an acceptable trade-off for the market, made explicit.{% else %}El polling y los caches por servicio tardaban entre 10 segundos y varios minutos en propagar cambios. Migré los flujos a una arquitectura orientada a eventos sobre Kafka (AWS MSK), con la ruta crítica en Go, caché local y rate limiting por pantalla con token bucket. La consistencia es probabilística por diseño: era un trade-off aceptable para el mercado, y lo dejé explícito.{% endif %}</p>
+    </article>
+    <article class="impact-item">
+      <div class="meta">C / Integration</div>
+      <h3>{% if page.lang == 'en' %}Modernized without rewriting.{% else %}Modernicé sin reescribir.{% endif %}</h3>
+      <p>{% if page.lang == 'en' %}The legacy SSP only spoke OpenRTB 2.3. Rather than reimplementing it, I proposed an adapter service that translates to each DSP's version and injects audiences. It got approved, shipped, and saved us a full rewrite.{% else %}El SSP legacy solo hablaba OpenRTB 2.3. En lugar de reimplementarlo propuse un servicio adaptador que traduce hacia la versión de cada DSP e inyecta audiencias. Se aprobó, se implementó, y nos ahorró una reescritura completa.{% endif %}</p>
+    </article>
+    <article class="impact-item">
+      <div class="meta">D / Leadership</div>
+      <h3>{% if page.lang == 'en' %}Teams that review, discuss, and improve.{% else %}Equipos que revisan, discuten y mejoran.{% endif %}</h3>
+      <p>{% if page.lang == 'en' %}I introduced pull requests, branch conventions, and mentoring to a mostly junior team. I went from Semi Senior to Tech Lead in eleven months.{% else %}Instalé pull requests, convenciones de ramas y mentoring en un equipo mayormente junior. Pasé de Semi Senior a Tech Lead en once meses.{% endif %}</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="{% if page.lang == 'en' %}projects{% else %}proyectos{% endif %}" aria-labelledby="projects-title">
+  <div class="section-heading">
+    <div class="section-number">02 / Open source</div>
+    <div>
+      <h2 id="projects-title" class="section-title">{% if page.lang == 'en' %}Tools I build and share.{% else %}Herramientas que construyo y comparto.{% endif %}</h2>
+      <p class="section-intro">{% if page.lang == 'en' %}My own projects with real adoption. Tokyo Night Tmux has passed 580 stars with derivatives crediting it as their origin. Others started as a concrete problem of mine and ended up helping more people than I expected.{% else %}Proyectos propios con adopción real. Tokyo Night Tmux supera las 580 estrellas y tiene derivados que lo reconocen como origen. Otros nacieron de un problema concreto y terminaron sirviéndole a más gente de la que esperaba.{% endif %}</p>
+    </div>
+  </div>
+  <div class="project-grid">
+    {% assign featured_projects = site.data.projects | where: 'featured', true | sort: 'display_order' %}
+    {% for project in featured_projects %}{% include project-card.html project=project %}{% endfor %}
+  </div>
+  <div class="hero-actions">
+    <a class="button button-secondary" href="{% if page.lang == 'en' %}{{ '/en/projects/' | relative_url }}{% else %}{{ '/proyectos/' | relative_url }}{% endif %}">{% if page.lang == 'en' %}See all my projects{% else %}Ver todos los proyectos{% endif %} →</a>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="capabilities-title">
+  <div class="section-heading">
+    <div class="section-number">03 / Capabilities</div>
+    <div>
+      <h2 id="capabilities-title" class="section-title">{% if page.lang == 'en' %}Where I'm strongest.{% else %}Dónde soy más fuerte.{% endif %}</h2>
+      <p class="section-intro">{% if page.lang == 'en' %}No logo walls: the areas where my work has evidence.{% else %}Sin paredes de logos: las áreas donde mi trabajo tiene evidencia.{% endif %}</p>
+    </div>
+  </div>
+  <div class="capability-grid">
+    <article class="capability"><h3>{% if page.lang == 'en' %}Backend and distributed systems{% else %}Backend y sistemas distribuidos{% endif %}</h3><p>{% if page.lang == 'en' %}Go on the latency-critical path, TypeScript/Node.js where delivery speed matters more. Kafka, OpenRTB, and third-party integrations. I pick the language for the execution requirement, not for uniformity.{% else %}Go en la ruta crítica de latencia, TypeScript/Node.js donde importa más la velocidad de entrega. Kafka, OpenRTB e integraciones con terceros. Elijo el lenguaje por el requisito de ejecución, no por uniformidad.{% endif %}</p></article>
+    <article class="capability"><h3>{% if page.lang == 'en' %}Data{% else %}Datos{% endif %}</h3><p>{% if page.lang == 'en' %}PostgreSQL, ClickHouse, MySQL, MongoDB, SQL Server, and SQLite, chosen by access pattern and volume. Geospatial audience visualization with H3.{% else %}PostgreSQL, ClickHouse, MySQL, MongoDB, SQL Server y SQLite, según patrón de acceso y volumen. Visualización geoespacial de audiencias con H3.{% endif %}</p></article>
+    <article class="capability"><h3>{% if page.lang == 'en' %}Platforms and infrastructure{% else %}Plataformas e infraestructura{% endif %}</h3><p>{% if page.lang == 'en' %}Linux/Unix for over a decade: on-premises, VPS, Docker, Dokku, Gitea, CI/CD, and observability with Zabbix and Grafana. I know what sits beneath the abstraction because, back in the day, I set it up myself: servers, networks, fiber. I also trained in cybersecurity governance and management (Universidad de Belgrano, 2026).{% else %}Linux/Unix hace más de una década: on-premises, VPS, Docker, Dokku, Gitea, CI/CD y observabilidad con Zabbix y Grafana. Sé qué hay debajo de la abstracción porque, en su momento, lo armé yo: servidores, redes, fibra. Sumé formación en gobierno y gestión de ciberseguridad (Universidad de Belgrano, 2026).{% endif %}</p></article>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="experience-title">
+  <div class="section-heading">
+    <div class="section-number">04 / Experience</div>
+    <h2 id="experience-title" class="section-title">{% if page.lang == 'en' %}Where I've worked.{% else %}Dónde trabajé.{% endif %}</h2>
+  </div>
+  <div class="experience-list">
+    {% for experience in site.data.experience %}{% include experience-item.html experience=experience %}{% endfor %}
+  </div>
+  <div class="hero-actions"><a class="button button-secondary" href="{% if page.lang == 'en' %}{{ '/en/experience/' | relative_url }}{% else %}{{ '/experiencia/' | relative_url }}{% endif %}">{% if page.lang == 'en' %}See the full timeline{% else %}Ver el recorrido completo{% endif %} →</a></div>
+</section>
+
+<section class="section" id="{% if page.lang == 'en' %}writing{% else %}articulos{% endif %}" aria-labelledby="writing-title">
+  <div class="section-heading">
+    <div class="section-number">05 / Writing</div>
+    <h2 id="writing-title" class="section-title">{% if page.lang == 'en' %}Think. Build. Write.{% else %}Pensar. Construir. Escribir.{% endif %}</h2>
+  </div>
+  {% if page.lang == 'en' %}{% assign posts = site.posts | where: 'lang', 'en' %}{% else %}{% assign posts = site.posts | where_exp: 'post', "post.lang != 'en'" %}{% endif %}
+  <div class="article-grid">
+    {% include article-list.html posts=posts limit=3 %}
+  </div>
+  <div class="hero-actions">
+    <a class="button button-secondary" href="{% if page.lang == 'en' %}{{ '/en/blog/' | relative_url }}{% else %}{{ '/blog/' | relative_url }}{% endif %}">{% if page.lang == 'en' %}View more{% else %}Ver más{% endif %} →</a>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="about-title">
+  <div class="about-grid">
+    <div>
+      <div class="section-number">06 / About</div>
+      <h2 id="about-title" class="section-title">{% if page.lang == 'en' %}Hi, I'm Jano.{% else %}Hola, soy Jano.{% endif %}</h2>
+    </div>
+    <div>
+      <p class="section-intro">{% if page.lang == 'en' %}I've spent over 15 years in software and I come from the bottom of the stack: I first built networks and servers, then the systems that ran on top. Today I lead the technical side of a real-time bidding platform. I care about systems that survive their first deployment.{% else %}Llevo más de 15 años en software y vengo de abajo del stack: primero armé redes y servidores, después los sistemas que corrían encima. Hoy lidero la parte técnica de una plataforma de bidding en tiempo real. Me importan los sistemas que sobreviven al primer deployment.{% endif %}</p>
+      <a href="{% if page.lang == 'en' %}{{ '/en/about/' | relative_url }}{% else %}{{ '/about/' | relative_url }}{% endif %}">{% if page.lang == 'en' %}More about me{% else %}Más sobre mí{% endif %} →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="{% if page.lang == 'en' %}contact{% else %}contacto{% endif %}" aria-labelledby="contact-title">
+  <div class="contact-grid">
+    <div>
+      <div class="section-number">07 / Contact</div>
+      <h2 id="contact-title" class="section-title">{% if page.lang == 'en' %}Got a tough systems problem?{% else %}¿Tenés un problema difícil de sistemas?{% endif %}</h2>
+    </div>
+    <div>
+      <!-- TODO (pendiente de confirmación del autor, no activar sin su OK): Estoy abierto a conversar sobre roles de Tech Lead, Senior Backend o Arquitectura, 100% remoto desde Argentina. -->
+      <!-- TODO (pending author confirmation, do not enable without their OK): I'm open to discussing Tech Lead, Senior Backend, or Architecture roles, 100% remote from Argentina. -->
+      <p class="section-intro">{% if page.lang == 'en' %}Tell me what you're building. You can find my work on GitHub or message me on LinkedIn.{% else %}Contame qué estás construyendo. Podés encontrar mi trabajo en GitHub o escribirme por LinkedIn.{% endif %}</p>
+      <div class="contact-actions">
+        <a class="button" href="{{ site.data.profile.linkedin }}" rel="me noopener">LinkedIn</a>
+        <a class="button button-secondary" href="{{ site.data.profile.github }}" rel="me noopener">GitHub</a>
       </div>
-    </a>
-  {% endfor %}
+    </div>
+  </div>
 </section>

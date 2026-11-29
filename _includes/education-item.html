@@ -1,0 +1,21 @@
+{% assign item = include.item %}
+<article class="experience-item">
+  <div>
+    {% if item.year %}
+      <div class="experience-period">{{ item.year }}</div>
+    {% elsif item.period_label %}
+      <div class="experience-period">{{ item.period_label[page.lang] }}</div>
+    {% endif %}
+    {% if item.institution %}<strong>{{ item.institution }}</strong>{% endif %}
+  </div>
+  <div>
+    <h3>{{ item.title[page.lang] }}</h3>
+    {% if item.summary %}<p>{{ item.summary[page.lang] }}</p>{% endif %}
+    {% if item.topics %}
+      <p class="meta">{% if page.lang == 'en' %}Frameworks and topics covered:{% else %}Marcos y temas del programa:{% endif %}</p>
+      <ul class="project-tech" aria-label="{% if page.lang == 'en' %}Frameworks and topics covered{% else %}Marcos y temas del programa{% endif %}">
+        {% for topic in item.topics %}<li>{{ topic }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</article>

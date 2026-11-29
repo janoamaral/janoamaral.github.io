@@ -1,0 +1,144 @@
+- company: Taggify
+  period:
+    es: 04/2022 — actualidad
+    en: 04/2022 — present
+  role:
+    es: Tech Lead (desde 03/2023) · Senior · Semi Senior
+    en: Tech Lead (since 03/2023) · Senior · Semi Senior
+  summary:
+    es: "Lidero la arquitectura y la evolución técnica de una plataforma DOOH con DSP/SSP y bidding en tiempo real: rediseño a eventos, integraciones con SSPs externos (Outcon, VIOOH), capa de adaptación OpenRTB, estandarización de prácticas y mentoring."
+    en: "I lead the architecture and technical evolution of a DOOH platform with DSP/SSP and real-time bidding: the event-driven redesign, integrations with external SSPs (Outcon, VIOOH), the OpenRTB adaptation layer, practice standardization, and mentoring."
+  detail_summary:
+    es: "Lidero la arquitectura y la evolución técnica de una plataforma de publicidad digital exterior (DOOH) con DSP/SSP y bidding en tiempo real, donde una respuesta de 200 ms ya preocupa."
+    en: "I lead the architecture and technical evolution of a digital out-of-home (DOOH) advertising platform with DSP/SSP and real-time bidding, where a 200 ms response is already a concern."
+  highlights:
+    - lead:
+        es: "Arquitectura orientada a eventos"
+        en: "Event-driven architecture"
+      text:
+        es: "Rediseñé ~60% de la plataforma. Reemplacé polling y caches por servicio (con propagación de cambios de entre 10 segundos y varios minutos) por flujos de eventos sobre Kafka en AWS MSK. En el bidding: gateway con round robin, caché local, sincronización de compras entre bidders y rate limiting por pantalla con token bucket. La consistencia es probabilística por diseño, un trade-off aceptado y explícito."
+        en: "I redesigned ~60% of the platform. I replaced per-service polling and caches (with change propagation between 10 seconds and several minutes) with event flows on Kafka on AWS MSK. On the bidding side: round-robin gateway, local caching, purchase synchronization across bidders, and per-screen rate limiting with token buckets. Consistency is probabilistic by design, an accepted and explicit trade-off."
+    - lead:
+        es: "Latencia donde importa"
+        en: "Latency where it matters"
+      text:
+        es: "Go en la ruta crítica de bidding; TypeScript en crons, reportes y servicios orientados al cliente. Elegí por requisito de ejecución, no por uniformidad de stack."
+        en: "Go on the bidding critical path; TypeScript on cron jobs, reports, and customer-facing services. Chosen by execution requirement, not stack uniformity."
+    - lead:
+        es: "Performance"
+        en: "Performance"
+      text:
+        es: "Un sistema de estadísticas pensado para pocos anuncios se degradó con el crecimiento y sus consultas llegaban a timeouts de ~90 segundos. Lo rediseñé y optimicé hasta responder en menos de un segundo en las condiciones medidas."
+        en: "A statistics system designed for a handful of ads degraded as it grew, with queries hitting ~90-second timeouts. I redesigned and tuned it until it responded in under a second under the measured conditions."
+    - lead:
+        es: "Integraciones sin reescribir"
+        en: "Integrations without rewriting"
+      text:
+        es: "Integré dos SSPs externos (Outcon y VIOOH) con una arquitectura pensada para sumar más con menor esfuerzo. Para el SSP legacy, que solo hablaba OpenRTB 2.3, propuse e implementé un servicio adaptador que traduce hacia la versión de cada DSP e inyecta audiencias, en lugar de reimplementar el SSP."
+        en: "I integrated two external SSPs (Outcon and VIOOH) with an architecture designed to add more with less effort. For the legacy SSP, which only spoke OpenRTB 2.3, I proposed and implemented an adapter service that translates to each DSP's version and injects audiences, instead of reimplementing the SSP."
+    - lead:
+        es: "Medición de audiencias"
+        en: "Audience measurement"
+      text:
+        es: "Implementé visualizaciones de heatmaps con índices H3 que aportaron las bases de factibilidad para las capacidades de medición de audiencias de la plataforma."
+        en: "I built heatmap visualizations with H3 indexes that provided the feasibility groundwork for the platform's audience measurement capabilities."
+    - lead:
+        es: "Equipo y prácticas"
+        en: "Team and practices"
+      text:
+        es: "Instalé pull requests, revisión de código, convenciones de ramas y mentoring en un equipo mayormente junior. Pasé de Semi Senior a Tech Lead en once meses."
+        en: "I introduced pull requests, code review, branch conventions, and mentoring to a mostly junior team. I went from Semi Senior to Tech Lead in eleven months."
+  stack: [Go, TypeScript, Node.js, React, "Kafka (AWS MSK)", PostgreSQL, ClickHouse, H3]
+  approved: true
+- company: Municipalidad de Bolívar
+  period:
+    es: 07/2020 — 04/2022
+    en: 07/2020 — 04/2022
+  role:
+    es: Responsable técnico y coordinador de proyectos
+    en: Technical lead and project coordinator
+  summary:
+    es: "Lideré 2 desarrolladores y 3 técnicos al servicio de cuatro ciudades. Con datos que no podían salir de la red municipal y servidores con poca RAM, diseñé servicios independientes on-premises sobre Dokku, con un pipeline propio Gitea → webhook → deploy y observabilidad con Zabbix y Grafana."
+    en: "I led 2 developers and 3 technicians serving four cities. With data that couldn't leave the municipal network and low-RAM servers, I designed independent on-premises services on Dokku, with a homegrown Gitea → webhook → deploy pipeline and observability via Zabbix and Grafana."
+  detail_summary:
+    es: "Lideré el área técnica de un municipio de cuatro ciudades: desarrollo, infraestructura y compras de tecnología, con datos que no podían salir de la red interna."
+    en: "I led the technical area of a municipality of four cities: development, infrastructure, and technology purchases, with data that couldn't leave the internal network."
+  highlights:
+    - lead:
+        es: "Liderazgo"
+        en: "Leadership"
+      text:
+        es: "Equipo de 2 desarrolladores y 3 técnicos, más coordinación con áreas municipales y contratistas privados. Asesoré la compra de servidores y equipamiento."
+        en: "A team of 2 developers and 3 technicians, plus coordination with municipal areas and private contractors. I advised on server and equipment purchases."
+    - lead:
+        es: "Arquitectura on-premises bajo restricciones"
+        en: "On-premises architecture under constraints"
+      text:
+        es: "Con servidores de RAM y almacenamiento muy limitados, diseñé servicios independientes desplegados sobre Dokku como PaaS self-hosted, sin hosting externo para esos datos."
+        en: "With servers running very limited RAM and storage, I designed independent services deployed on Dokku as a self-hosted PaaS, with no external hosting for that data."
+    - lead:
+        es: "Pipeline de despliegue propio"
+        en: "Homegrown deploy pipeline"
+      text:
+        es: "Instancia de Gitea como repositorio interno: cada push a main dispara un webhook y scripts propios publican en Dokku."
+        en: "A Gitea instance as the internal repository: every push to main fires a webhook and custom scripts publish to Dokku."
+    - lead:
+        es: "Plataforma integrada"
+        en: "Integrated platform"
+      text:
+        es: "Coordiné una plataforma única de información con SSO que integra sistemas como el 147 de atención al ciudadano, la medición de agua y RUIPABI (Registro Único de Inscripción Permanente de Aspirantes a Bienes Inmuebles)."
+        en: "I coordinated a single information platform with SSO integrating systems like the 147 citizen-service line, water metering, and RUIPABI (the permanent registry of applicants for real estate properties)."
+    - lead:
+        es: "Infraestructura y observabilidad"
+        en: "Infrastructure and observability"
+      text:
+        es: "Redes Ethernet y fibra, enlaces punto a punto, firewalls y servidores Linux/Unix del Palacio Municipal; monitoreo con Zabbix y Grafana."
+        en: "Ethernet and fiber networks, point-to-point links, firewalls, and the Linux/Unix servers of the Municipal Palace; monitoring with Zabbix and Grafana."
+  stack: [JavaScript, Express.js, React, Svelte, PostgreSQL, Dokku, Gitea, Linux/Unix, Zabbix, Grafana]
+  approved: true
+- company: Lógico
+  period:
+    es: 01/2014 — 07/2020
+    en: 01/2014 — 07/2020
+  role:
+    es: Fundador / Full-stack Engineer
+    en: Founder / Full-stack Engineer
+  summary:
+    es: "Fundé y operé durante más de seis años una empresa de software a medida: relevamiento, arquitectura, desarrollo, infraestructura y trato directo con el cliente. Entre otros, un sistema de gestión para cámaras de comercio (~2.000 socios) integrado con control de acceso físico y presentaciones ARBA; una de sus implementaciones sigue en uso años después."
+    en: "I founded and ran a custom software company for over six years: discovery, architecture, development, infrastructure, and direct client work. Among others, a management system for chambers of commerce (~2,000 members) integrated with physical access control and ARBA filings; one of its deployments is still in use years later."
+  detail_summary:
+    es: "Fundé y operé durante más de seis años una empresa de software a medida: relevamiento, arquitectura, desarrollo, infraestructura, soporte y trato directo con el cliente."
+    en: "I founded and ran a custom software company for over six years: discovery, architecture, development, infrastructure, support, and direct client work."
+  highlights:
+    - lead:
+        es: "Sistema de gestión para cámaras de comercio"
+        en: "Management system for chambers of commerce"
+      text:
+        es: "Para la Cámara Comercial de Bolívar y la Cámara de Comercio de Pehuajó (organizaciones de ~2.000 socios): socios, cuotas y cobranzas, eventos, comunicaciones y reportes, como aplicación de escritorio distribuida en LAN (VB.NET), con sincronización del listado de asociados hacia sitios web externos."
+        en: "For the Bolívar Commercial Chamber and the Pehuajó Chamber of Commerce (organizations of ~2,000 members): members, dues and collections, events, communications, and reports, as a desktop application distributed over LAN (VB.NET), with member list sync toward external websites."
+    - lead:
+        es: "Software que toca el mundo físico"
+        en: "Software that touches the physical world"
+      text:
+        es: "Integración con cerraduras de control de acceso: el acceso se restringe por mora y se habilita al registrar el pago. Una de sus implementaciones sigue en uso años después."
+        en: "Integration with access control locks: access is restricted by arrears and unlocked when the payment is registered. One of its deployments is still in use years later."
+    - lead:
+        es: "Flujos regulatorios"
+        en: "Regulatory flows"
+      text:
+        es: "Módulo de sellados ARBA con carga guiada de datos, cierre por período y exportación de un ZIP con el formato requerido para que un contador presente y liquide."
+        en: "An ARBA stamps module with guided data entry, per-period closing, and export of a ZIP in the required format for an accountant to file and settle."
+    - lead:
+        es: "Acceso remoto en pandemia"
+        en: "Remote access during the pandemic"
+      text:
+        es: "Diseñé túneles con routers MikroTik para conectar una oficina remota con la LAN de la Cámara de Bolívar: la aplicación existente siguió funcionando sin reescribirla ni exponerla en Internet."
+        en: "I designed tunnels with MikroTik routers to connect a remote office to the Bolívar Chamber's LAN: the existing application kept working, with no rewrite and no Internet exposure."
+    - lead:
+        es: "Más clientes y sistemas"
+        en: "More clients and systems"
+      text:
+        es: "Sistemas de escritorio para Bomberos Voluntarios de Pehuajó y una empresa de transporte; sitios web, intranets y un CMS propio; hosting VPS y correo."
+        en: "Desktop systems for the Pehuajó Volunteer Firefighters and a transportation company; websites, intranets, and a homegrown CMS; VPS hosting and email."
+  stack: [VB.NET, Linux/Unix, MikroTik, VPS]
+  approved: true

@@ -1,0 +1,34 @@
+{% assign experience = include.experience %}
+{% assign heading_level = include.heading_level | default: 3 %}
+{% if experience.approved %}
+<article class="experience-item">
+  <div>
+    <div class="experience-period">{{ experience.period[page.lang] }}</div>
+    <strong>{{ experience.company }}</strong>
+  </div>
+  <div>
+    <h{{ heading_level }}>{{ experience.role[page.lang] }}</h{{ heading_level }}>
+    {% if include.detail %}
+      {% if experience.detail_summary %}
+        <p>{{ experience.detail_summary[page.lang] }}</p>
+      {% else %}
+        <p>{{ experience.summary[page.lang] }}</p>
+      {% endif %}
+      {% if experience.highlights %}
+        <ul class="experience-highlights">
+          {% for highlight in experience.highlights %}
+            <li><strong>{{ highlight.lead[page.lang] }}.</strong> {{ highlight.text[page.lang] }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      {% if experience.stack %}
+        <ul class="project-tech" aria-label="{% if page.lang == 'en' %}Technologies{% else %}Tecnologías{% endif %}">
+          {% for technology in experience.stack %}<li>{{ technology }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+    {% else %}
+      <p>{{ experience.summary[page.lang] }}</p>
+    {% endif %}
+  </div>
+</article>
+{% endif %}

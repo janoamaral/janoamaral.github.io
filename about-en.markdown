@@ -1,105 +1,38 @@
 ---
-layout: post
+layout: page
 lang: en
-title: About me
+title: About me — Alejandro Amaral
+eyebrow: Alejandro Amaral / Jano
+description: Tech Lead, hands-on systems architect, and tool builder. I work remotely from Bolívar, Argentina.
 permalink: /en/about/
 translation: /about/
-toc: false
 ---
 
-I'm a systems analyst located in Bolívar,
-a beautiful small city in Buenos Aires, Argentina.
-I specialize in helping teams and clients build
-products from scratch. Over my more than 15 years of career,
-I've gained solid experience working on tight budgets,
-building infrastructure, doing DevOps, programming both backend
-and frontend, and also interacting with clients and end users.
+## From the rack to the bidder
 
-But not everything about me is work: I'm a minimalist at heart, an open
-source lover and a bad harmonica player. I enjoy cooking for my family
-and friends, Italian pasta being my forte. An avid reader with a very eclectic
-taste in music: from classical music to K/J-Pop and everything in between.
-Nature-conscious: I don't own a car and prefer walking/cycling,
-and I avoid plastics whenever I can.
+I'm Alejandro — Jano to almost everyone. I started out building networks, servers, and support; later I wrote the software that ran on top of them; today I lead the architecture of a real-time programmatic advertising platform. That path is my edge: I know what happens beneath every abstraction because, at some point, I installed it myself.
 
-## Activity
+Over more than 15 years I've been the founder of my own software company, the technical lead for a municipality of four cities, and a Tech Lead in AdTech. The pattern repeats: I take an uncomfortable constraint (budget, latency, data that can't leave the network, a legacy system nobody wants to touch) and turn it into a technical decision that can be defended, without rewriting what doesn't need rewriting.
 
-<iframe class="w-full rounded-md mb-8" frameBorder="0" height="163px" width="710px" src="https://git-graph.vercel.app/embed/janoamaral?showColorLegend=true&showWeekdayLabels=false&showMonthLabels=true&showTotalCount=true&blockMargin=3&blockRadius=2&blockSize=10&fontSize=14&weekStart=4&year=2024"></iframe>
+## How I work
 
-<div class="flex gap-4 flex-col w-full mb-8 md:flex-row show-light">
-    <div class="flex gap-4 flex-col w-full">
-        <img class="w-full" src="https://github-readme-stats.vercel.app/api?username=janoamaral&show_icons=true&theme=light#gh-dark-mode-only&rank_icon=github"/>
-        <img class="w-full" src="https://github-readme-stats.vercel.app/api/top-langs/?username=janoamaral&layout=donut&theme=light#gh-dark-mode-only"/>
-    </div>
-    <div class="flex gap-4 flex-col w-full">
-        <img class="w-full" src="https://github-readme-stats.vercel.app/api/wakatime?username=logico&theme=light"/>
-    </div>
-</div>
+<ul class="about-list">
+  <li><strong>I make trade-offs explicit.</strong> If an architecture accepts probabilistic consistency, it gets said and justified. If a risk goes unaddressed for budget reasons, it goes on record.</li>
+  <li><strong>I pick the tool for the requirement.</strong> Go where every millisecond counts, TypeScript where shipping speed matters more.</li>
+  <li><strong>I'd rather modernize than rewrite.</strong> A well-placed adapter beats a heroic rewrite.</li>
+  <li><strong>I leave teams better.</strong> Pull requests, conventions, and mentoring aren't bureaucracy: they're what lets a system outlive its people.</li>
+</ul>
 
-<div class="flex gap-4 flex-col w-full mb-8 md:flex-row show-dark">
-    <div class="flex gap-4 flex-col w-full">
-        <img class="w-full" src="https://github-readme-stats.vercel.app/api?username=janoamaral&show_icons=true&theme=dark#gh-dark-mode-only&rank_icon=github"/>
-        <img class="w-full" src="https://github-readme-stats.vercel.app/api/top-langs/?username=janoamaral&layout=donut&theme=dark#gh-dark-mode-only"/>
-    </div>
-    <div class="flex gap-4 flex-col w-full">
-        <img class="w-full" src="https://github-readme-stats.vercel.app/api/wakatime?username=logico&theme=dark"/>
-    </div>
-</div>
+## Tools and community
 
-## Top repos
+I maintain open source tmux, terminal, and Unix projects used by people all over the world (Tokyo Night Tmux is closing in on 600 stars). I write about terminals, Linux, and everyday engineering practice, and I experiment with reproducible remote development environments and AI-assisted workflows.
 
-<div class="flex gap-4 flex-col md:flex-row w-full show-light">
-    <div class="flex flex-col gap-4 w-full">
-        <a href="https://github.com/janoamaral/tokyo-night-tmux" target="_blank">
-            <img class="w-full" src="https://github-readme-stats.anuraghazra1.vercel.app/api/pin/?username=janoamaral&repo=tokyo-night-tmux&theme=light"/>
-        </a>
-        <a href="https://github.com/logico/typewriter" target="_blank">
-            <img class="w-full" src="https://github-readme-stats.anuraghazra1.vercel.app/api/pin/?username=logico&repo=typewriter&theme=light"/>
-        </a>
-        <a href="https://github.com/logico/lazy-youtube-embed" target="_blank">
-            <img class="w-full" src="https://github-readme-stats.anuraghazra1.vercel.app/api/pin/?username=logico&repo=lazy-youtube-embed&theme=light"/>
-        </a>
-    </div>
-    <div class="flex flex-col gap-4 w-full">
-        <a href="https://github.com/logico/vestacp-nodejs" target="_blank">
-            <img class="w-full" src="https://github-readme-stats.anuraghazra1.vercel.app/api/pin/?username=logico&repo=vestacp-nodejs&theme=light"/>
-        </a>
-        <a href="https://github.com/janoamaral/Xresources-themes" target="_blank">
-            <img class="w-full" src="https://github-readme-stats.anuraghazra1.vercel.app/api/pin/?username=janoamaral&repo=Xresources-themes&theme=light"/>
-        </a>
-        <a href="https://github.com/logico/typewriter-vim" target="_blank">
-            <img class="w-full" src="https://github-readme-stats.anuraghazra1.vercel.app/api/pin/?username=logico&repo=typewriter-vim&theme=light"/>
-        </a>
-        <a href="https://github.com/logico/AfipCert" target="_blank">
-            <img class="w-full" src="https://github-readme-stats.anuraghazra1.vercel.app/api/pin/?username=logico&repo=AfipCert&theme=light"/>
-        </a>
-    </div>
-</div>
+## Education
 
-<div class="flex gap-4 flex-col md:flex-row w-full show-dark">
-    <div class="flex flex-col gap-4 w-full">
-        <a href="https://github.com/janoamaral/tokyo-night-tmux" target="_blank">
-            <img class="w-full" src="https://github-readme-stats.anuraghazra1.vercel.app/api/pin/?username=janoamaral&repo=tokyo-night-tmux&theme=dark"/>
-        </a>
-        <a href="https://github.com/logico/typewriter" target="_blank">
-            <img class="w-full" src="https://github-readme-stats.anuraghazra1.vercel.app/api/pin/?username=logico&repo=typewriter&theme=dark"/>
-        </a>
-        <a href="https://github.com/logico/lazy-youtube-embed" target="_blank">
-            <img class="w-full" src="https://github-readme-stats.anuraghazra1.vercel.app/api/pin/?username=logico&repo=lazy-youtube-embed&theme=dark"/>
-        </a>
-    </div>
-    <div class="flex flex-col gap-4 w-full">
-        <a href="https://github.com/logico/vestacp-nodejs" target="_blank">
-            <img class="w-full" src="https://github-readme-stats.anuraghazra1.vercel.app/api/pin/?username=logico&repo=vestacp-nodejs&theme=dark"/>
-        </a>
-        <a href="https://github.com/janoamaral/Xresources-themes" target="_blank">
-            <img class="w-full" src="https://github-readme-stats.anuraghazra1.vercel.app/api/pin/?username=janoamaral&repo=Xresources-themes&theme=dark"/>
-        </a>
-        <a href="https://github.com/logico/typewriter-vim" target="_blank">
-            <img class="w-full" src="https://github-readme-stats.anuraghazra1.vercel.app/api/pin/?username=logico&repo=typewriter-vim&theme=dark"/>
-        </a>
-        <a href="https://github.com/logico/AfipCert" target="_blank">
-            <img class="w-full" src="https://github-readme-stats.anuraghazra1.vercel.app/api/pin/?username=logico&repo=AfipCert&theme=dark"/>
-        </a>
-    </div>
-</div>
+My degree is in systems analysis (Analista de Sistemas). In 2026 I completed the Diplomatura en Gestión de la Ciberseguridad: Organización y Control at Universidad de Belgrano. The program covers frameworks such as ISO/IEC 27001, NIST CSF, and CIS Controls, along with risk analysis, incident response, and compliance. It complements my infrastructure and architecture work with a framework for managing risk and communicating it to leadership.
+
+## Beyond work
+
+How I work and how I live look alike: few things, done well. I live in Bolívar, I'm a minimalist, an eclectic reader, and a harmonica learner. I cook for family and friends (Italian pasta, mostly) and I get around on foot or by bike whenever I can.
+
+You can see my work on [GitHub](https://github.com/janoamaral) or reach me on [LinkedIn](https://www.linkedin.com/in/janoamaral/).

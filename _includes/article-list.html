@@ -1,0 +1,8 @@
+{% for post in include.posts limit: include.limit %}
+  <article class="article-card">
+    <time class="article-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+    <h3>{{ post.title }}</h3>
+    <p>{{ post.intro | strip_html | truncatewords: 28 }}</p>
+    <a class="pt-8" href="{{ post.url | relative_url }}">{% if page.lang == 'en' %}Read article{% else %}Leer artículo{% endif %} →</a>
+  </article>
+{% endfor %}

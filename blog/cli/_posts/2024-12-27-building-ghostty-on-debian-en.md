@@ -1,6 +1,7 @@
 ---
 layout: post
 lang: en
+locale: en
 title: "Building Ghostty on Debian"
 intro: "Ghostty is a new terminal emulator written in Zig that was released just days ago. Whether you enjoy compiling programs yourself like I do, or you want to try it right away on your Debian machine (or any other distro without an official package), here's the tutorial to do it."
 date: 2024-12-27 22:29:02 -0300
