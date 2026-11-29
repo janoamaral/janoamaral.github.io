@@ -147,7 +147,6 @@ video {
   padding: 0.7rem 1rem;
   border: 1px solid var(--accent);
   background: var(--accent);
-  color: var(--bg);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
@@ -155,18 +154,19 @@ video {
   text-decoration: none;
   text-transform: uppercase;
   transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 180ms var(--ease);
+  color: var(--bg) !important;
 }
 
 .contact-link:hover,
 .button:hover {
   background: var(--accent-hover);
-  color: var(--bg);
+  color: var(--bg) !important;
   transform: translateY(-2px);
 }
 
 .button-secondary {
   background: transparent;
-  color: var(--text);
+  color: var(--text) !important;
   border-color: var(--border);
 }
 
@@ -834,7 +834,9 @@ video {
 .article ul,
 .article ol {
   padding-left: 1.5rem;
+  list-style-type: unset;
 }
+
 
 .article blockquote {
   margin-inline: 0;
@@ -1104,4 +1106,9 @@ video {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.article ul li::marker,
+.article ol li::marker {
+    color: #E76938;
 }
