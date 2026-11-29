@@ -3,11 +3,11 @@
     es: 04/2022 — último estado confirmado
     en: 04/2022 — last confirmed status
   role:
-    es: Senior Software Engineer / Tech Lead
-    en: Senior Software Engineer / Tech Lead
+    es: Desarrollador Senior / Tech Lead
+    en: Senior Software Developer / Tech Lead
   summary:
-    es: Plataformas de eventos, integraciones y sistemas de producción con foco en evolución técnica y continuidad operativa.
-    en: Event platforms, integrations, and production systems focused on technical evolution and operational continuity.
+    es: Trabajo en plataformas de eventos, integraciones y sistemas en producción, cuidando que la parte técnica siga evolucionando sin perder continuidad operativa.
+    en: I work on event platforms, integrations, and production systems, making sure the technical side keeps evolving without losing operational continuity.
   approved: true
   private_impact:
     approved: false
@@ -20,8 +20,8 @@
     es: Coordinación de proyectos / responsable técnico
     en: Project coordinator / technical lead
   summary:
-    es: Coordinación de desarrollo y soporte para servicios y plataformas operadas sobre infraestructura local.
-    en: Development and support coordination for services and platforms running on local infrastructure.
+    es: Coordiné el equipo de desarrollo y soporte de servicios y plataformas que corrían sobre infraestructura local, junto a las áreas de la organización.
+    en: I coordinated the development and support team for services and platforms running on local infrastructure, working alongside the organization's areas.
   approved: true
 - company: Lógico
   period:
@@ -31,6 +31,6 @@
     es: Fundador / Full-stack Engineer
     en: Founder / Full-stack Engineer
   summary:
-    es: Sistemas comerciales a medida, integraciones e infraestructura para organizaciones regionales.
-    en: Custom business systems, integrations, and infrastructure for regional organizations.
+    es: Fundé Lógico y durante más de seis años construí sistemas a medida, integraciones e infraestructura para organizaciones regionales.
+    en: I founded Lógico and spent over six years building custom systems, integrations, and infrastructure for regional organizations.
   approved: true

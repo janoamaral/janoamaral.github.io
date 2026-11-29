@@ -1,6 +1,7 @@
 ---
 layout: post
 lang: en
+locale: en
 title: "My workstation is becoming a dumb terminal, and that's a good thing"
 intro: "New era, old ways of working. With AI, tools have become more dynamic, and it makes less and less sense for our development environment to be tied to a physical machine."
 date: 2026-09-11 17:49:02 -0300

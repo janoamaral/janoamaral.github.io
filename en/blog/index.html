@@ -1,0 +1,40 @@
+---
+layout: page
+lang: en
+title: Writing
+eyebrow: Alejandro Amaral / Blog
+description: Every article, from the most recent to the oldest.
+translation: /blog/
+pagination:
+  enabled: true
+  per_page: 3
+  sort_field: 'date'
+  sort_reverse: true
+  permalink: '/page/:num/'
+  trail:
+    before: 2
+    after: 2
+  locale: en
+---
+
+<div class="article-grid">
+  {% include article-list.html posts=paginator.posts limit=paginator.per_page %}
+</div>
+
+{% if paginator.total_pages > 1 %}
+<nav class="pagination" aria-label="Article pagination">
+  {% if paginator.previous_page %}
+    <a class="pagination-link" rel="prev" href="{{ paginator.previous_page_path | remove: 'index.html' | relative_url }}">← Previous</a>
+  {% endif %}
+  {% for trail in paginator.page_trail %}
+    {% if trail.num == paginator.page %}
+      <span class="pagination-current" aria-current="page">{{ trail.num }}</span>
+    {% else %}
+      <a class="pagination-link" href="{{ trail.path | remove: 'index.html' | relative_url }}">{{ trail.num }}</a>
+    {% endif %}
+  {% endfor %}
+  {% if paginator.next_page %}
+    <a class="pagination-link" rel="next" href="{{ paginator.next_page_path | remove: 'index.html' | relative_url }}">Next →</a>
+  {% endif %}
+</nav>
+{% endif %}

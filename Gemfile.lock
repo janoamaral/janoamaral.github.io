@@ -41,6 +41,8 @@ GEM
     jekyll-octicons (19.8.0)
       jekyll (>= 3.6, < 5.0)
       octicons (= 19.8.0)
+    jekyll-paginate-v2 (3.0.0)
+      jekyll (>= 3.0, < 5.0)
     jekyll-postcss (0.5.0)
     jekyll-sass-converter (3.1.0)
       sass-embedded (~> 1.75)
@@ -97,6 +99,7 @@ DEPENDENCIES
   jekyll (~> 4.3.3)
   jekyll-feed (~> 0.12)
   jekyll-octicons
+  jekyll-paginate-v2 (~> 3.0)
   jekyll-postcss
   jekyll-toc
   minima (~> 2.5)

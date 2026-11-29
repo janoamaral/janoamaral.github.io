@@ -20,8 +20,8 @@
 
 title: Alejandro Amaral
 description: >-
-  Software Engineer and Tech Lead with 15+ years of experience designing,
-  building, and operating production systems.
+  I'm Alejandro Amaral, a systems analyst and Tech Lead. For more than 15
+  years I've been designing, building, and running production systems.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://janoamaral.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 github_username: janoamaral
@@ -36,6 +36,7 @@ plugins:
   - premonition
   - jekyll-octicons
   - jekyll-toc
+  - jekyll-paginate-v2
 
 host: 0.0.0.0
 
@@ -64,6 +65,9 @@ premonition:
       default_title: "MY BLOCK"
       meta:
         my-meta: "By myself"
+
+pagination:
+  enabled: true
 
 toc:
   min_level: 1

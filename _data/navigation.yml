@@ -20,8 +20,8 @@
     es: Artículos
     en: Writing
   url:
-    es: /#articulos
-    en: /en/#writing
+    es: /blog/
+    en: /en/blog/
 - label:
     es: Sobre mí
     en: About

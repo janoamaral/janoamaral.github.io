@@ -1,6 +1,7 @@
 ---
 layout: post
 lang: en
+locale: en
 title: "I use Arch, btw"
 intro: "I finally made time and decided to migrate my whole workflow to Arch. My experience moving to Arch Linux (and Wayland) after 8 years on Debian."
 date: 2025-12-08 20:29:02 -0300

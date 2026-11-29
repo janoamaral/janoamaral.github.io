@@ -7,25 +7,25 @@ layout: default
   <div class="section-heading">
     <div class="section-number">01 / Engineering impact</div>
     <div>
-      <h2 id="impact-title" class="section-title">{% if page.lang == 'en' %}Real systems don't live in diagrams.{% else %}Los sistemas reales no viven en diagramas.{% endif %}</h2>
-      <p class="section-intro">{% if page.lang == 'en' %}I work on production software where latency, continuity, integration, and the ability to evolve safely matter more than architectural fashion.{% else %}Trabajo sobre software en producción donde la latencia, la continuidad, la integración y la capacidad de evolucionar con seguridad importan más que la moda arquitectónica.{% endif %}</p>
+      <h2 id="impact-title" class="section-title">{% if page.lang == 'en' %}The software I build runs in production.{% else %}El software que hago vive en producción.{% endif %}</h2>
+      <p class="section-intro">{% if page.lang == 'en' %}I've spent most of my career on systems where latency, continuity, and being able to evolve without stopping everything matter more than architectural fashion.{% else %}He pasado la mayor parte de mi carrera en sistemas donde la latencia, la continuidad y poder evolucionar sin frenar todo importan más que la moda arquitectónica.{% endif %}</p>
     </div>
   </div>
   <div class="impact-grid">
     <article class="impact-item">
       <div class="meta">A / Systems</div>
       <h3>{% if page.lang == 'en' %}Production under real constraints{% else %}Producción con restricciones reales{% endif %}</h3>
-      <p>{% if page.lang == 'en' %}Systems designed around operational continuity, measurable behavior, and maintainable change.{% else %}Sistemas diseñados alrededor de continuidad operativa, comportamiento medible y cambios mantenibles.{% endif %}</p>
+      <p>{% if page.lang == 'en' %}I design for operational continuity, measurable behavior, and changes a team can actually sustain.{% else %}Diseño pensando en continuidad operativa, comportamiento medible y cambios que el equipo pueda sostener.{% endif %}</p>
     </article>
     <article class="impact-item">
       <div class="meta">B / Flow</div>
       <h3>{% if page.lang == 'en' %}Events over waiting{% else %}Eventos en lugar de espera{% endif %}</h3>
-      <p>{% if page.lang == 'en' %}Event-driven flows and clear ownership where polling and coupling limit a platform.{% else %}Flujos orientados a eventos y responsabilidades claras cuando el polling y el acoplamiento limitan una plataforma.{% endif %}</p>
+      <p>{% if page.lang == 'en' %}When polling and coupling put a ceiling on a platform, I moved the flows toward events with clear ownership.{% else %}Cuando el polling y el acoplamiento ponen un techo a la plataforma, llevé los flujos hacia eventos con responsabilidades claras.{% endif %}</p>
     </article>
     <article class="impact-item">
       <div class="meta">C / Integration</div>
       <h3>{% if page.lang == 'en' %}Boundaries that absorb change{% else %}Límites que absorben el cambio{% endif %}</h3>
-      <p>{% if page.lang == 'en' %}Adapters and service boundaries that connect external systems without rewriting the core.{% else %}Adaptadores y límites de servicio que conectan sistemas externos sin reescribir el núcleo.{% endif %}</p>
+      <p>{% if page.lang == 'en' %}I designed adapters and service edges that connect external systems without rewriting the core.{% else %}Diseñé adaptadores y bordes de servicio que conectan sistemas externos sin reescribir el núcleo.{% endif %}</p>
     </article>
   </div>
 </section>
@@ -35,7 +35,7 @@ layout: default
     <div class="section-number">02 / Open source</div>
     <div>
       <h2 id="projects-title" class="section-title">{% if page.lang == 'en' %}Tools I build and share.{% else %}Herramientas que construyo y comparto.{% endif %}</h2>
-      <p class="section-intro">{% if page.lang == 'en' %}Tooling for terminals, Unix environments, infrastructure, and reproducible development workflows.{% else %}Tooling para terminales, entornos Unix, infraestructura y flujos de desarrollo reproducibles.{% endif %}</p>
+      <p class="section-intro">{% if page.lang == 'en' %}I publish tools for terminals, Unix, and infrastructure. Some are used by people all over the world; others are experiments that solved a problem of mine.{% else %}Publico herramientas para terminales, Unix e infraestructura. Algunas las usa gente de todo el mundo; otras son experimentos que me resolvieron un problema concreto.{% endif %}</p>
     </div>
   </div>
   <div class="project-grid">
@@ -43,31 +43,34 @@ layout: default
     {% for project in featured_projects %}{% include project-card.html project=project %}{% endfor %}
   </div>
   <div class="hero-actions">
-    <a class="button button-secondary" href="{% if page.lang == 'en' %}{{ '/en/projects/' | relative_url }}{% else %}{{ '/proyectos/' | relative_url }}{% endif %}">{% if page.lang == 'en' %}All projects{% else %}Todos los proyectos{% endif %} →</a>
+    <a class="button button-secondary" href="{% if page.lang == 'en' %}{{ '/en/projects/' | relative_url }}{% else %}{{ '/proyectos/' | relative_url }}{% endif %}">{% if page.lang == 'en' %}See all my projects{% else %}Ver todos los proyectos{% endif %} →</a>
   </div>
 </section>
 
 <section class="section" aria-labelledby="capabilities-title">
   <div class="section-heading">
     <div class="section-number">03 / Capabilities</div>
-    <h2 id="capabilities-title" class="section-title">{% if page.lang == 'en' %}From architecture to production.{% else %}De la arquitectura al sistema en producción.{% endif %}</h2>
+    <div>
+      <h2 id="capabilities-title" class="section-title">{% if page.lang == 'en' %}How I build.{% else %}Cómo construyo.{% endif %}</h2>
+      <p class="section-intro">{% if page.lang == 'en' %}I'd rather talk about applied use than logo walls: these are the areas where I work most often.{% else %}Prefiero hablar de uso aplicado que de paredes de logos: estas son las áreas donde trabajo más seguido.{% endif %}</p>
+    </div>
   </div>
   <div class="capability-grid">
-    <article class="capability"><h3>Backend & distributed systems</h3><p>Go · TypeScript/Node.js · C# · APIs · Kafka · messaging</p></article>
-    <article class="capability"><h3>Data</h3><p>PostgreSQL · ClickHouse · MySQL · MongoDB · SQLite · SQL Server</p></article>
-    <article class="capability"><h3>Platforms & DevEx</h3><p>Linux/Unix · Docker · CI/CD · observability · reproducible workspaces</p></article>
+    <article class="capability"><h3>Backend & distributed systems</h3><p>{% if page.lang == 'en' %}I build services and APIs with Go, TypeScript/Node.js, and C#; I reach for Kafka and messaging when the problem calls for it.{% else %}Construyo servicios y APIs con Go, TypeScript/Node.js y C#; uso Kafka y mensajería cuando el problema lo pide.{% endif %}</p></article>
+    <article class="capability"><h3>Data</h3><p>{% if page.lang == 'en' %}I've worked with PostgreSQL, ClickHouse, MySQL, MongoDB, SQLite, and SQL Server, choosing by access pattern and volume.{% else %}Trabajé con PostgreSQL, ClickHouse, MySQL, MongoDB, SQLite y SQL Server, eligiendo según el acceso y el volumen.{% endif %}</p></article>
+    <article class="capability"><h3>Platforms & DevEx</h3><p>{% if page.lang == 'en' %}I run Linux/Unix, Docker, and CI/CD, and I build reproducible workspaces to work comfortably from any machine.{% else %}Administro Linux/Unix, Docker y CI/CD, y construyo workspaces reproducibles para trabajar cómodo desde cualquier máquina.{% endif %}</p></article>
   </div>
 </section>
 
 <section class="section" aria-labelledby="experience-title">
   <div class="section-heading">
     <div class="section-number">04 / Experience</div>
-    <h2 id="experience-title" class="section-title">{% if page.lang == 'en' %}Systems, teams, continuity.{% else %}Sistemas, equipos, continuidad.{% endif %}</h2>
+    <h2 id="experience-title" class="section-title">{% if page.lang == 'en' %}Where I've worked.{% else %}Dónde trabajé.{% endif %}</h2>
   </div>
   <div class="experience-list">
     {% for experience in site.data.experience %}{% include experience-item.html experience=experience %}{% endfor %}
   </div>
-  <div class="hero-actions"><a class="button button-secondary" href="{% if page.lang == 'en' %}{{ '/en/experience/' | relative_url }}{% else %}{{ '/experiencia/' | relative_url }}{% endif %}">{% if page.lang == 'en' %}Full experience{% else %}Experiencia completa{% endif %} →</a></div>
+  <div class="hero-actions"><a class="button button-secondary" href="{% if page.lang == 'en' %}{{ '/en/experience/' | relative_url }}{% else %}{{ '/experiencia/' | relative_url }}{% endif %}">{% if page.lang == 'en' %}See the full timeline{% else %}Ver el recorrido completo{% endif %} →</a></div>
 </section>
 
 <section class="section" id="{% if page.lang == 'en' %}writing{% else %}articulos{% endif %}" aria-labelledby="writing-title">
@@ -77,14 +80,12 @@ layout: default
   </div>
   {% if page.lang == 'en' %}{% assign posts = site.posts | where: 'lang', 'en' %}{% else %}{% assign posts = site.posts | where_exp: 'post', "post.lang != 'en'" %}{% endif %}
   <div class="article-grid">
-    {% for post in posts limit:3 %}
-      <article class="article-card">
-        <time class="article-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
-        <h3>{{ post.title }}</h3>
-        <p>{{ post.intro | strip_html | truncatewords: 28 }}</p>
-        <a href="{{ post.url | relative_url }}">{% if page.lang == 'en' %}Read article{% else %}Leer artículo{% endif %} →</a>
-      </article>
-    {% endfor %}
+    {% include article-list.html posts=posts limit=3 %}
+  </div>
+  <div class="hero-actions">
+    <a class="button button-secondary center" href="{% if page.lang == 'en' %}{{
+        '/en/blog/' | relative_url }}{% else %}{{ '/blog/' | relative_url }}{%
+        endif %}">{% if page.lang == 'en' %}View blog{% else %}Leer el blog{% endif %} →</a>
   </div>
 </section>
 
@@ -92,7 +93,7 @@ layout: default
   <div class="about-grid">
     <div>
       <div class="section-number">06 / About</div>
-      <h2 id="about-title" class="section-title">{% if page.lang == 'en' %}Software beyond the first deploy.{% else %}Software más allá del primer deploy.{% endif %}</h2>
+      <h2 id="about-title" class="section-title">{% if page.lang == 'en' %}Hi, I'm Jano.{% else %}Hola, soy Jano.{% endif %}</h2>
     </div>
     <div>
       <p class="section-intro">{% if page.lang == 'en' %}I'm Alejandro, also known as Jano. I care about systems that survive their first deployment: clear architecture, thoughtful tools, and software people can maintain.{% else %}Soy Alejandro, también conocido como Jano. Me interesan los sistemas que sobreviven al primer deployment: arquitectura clara, herramientas bien pensadas y software que se pueda mantener.{% endif %}</p>
@@ -108,7 +109,7 @@ layout: default
       <h2 id="contact-title" class="section-title">{% if page.lang == 'en' %}Working on a hard problem?{% else %}¿Trabajamos en el mismo problema?{% endif %}</h2>
     </div>
     <div>
-      <p class="section-intro">{% if page.lang == 'en' %}Explore my work on GitHub or get in touch through LinkedIn.{% else %}Podés encontrar mi trabajo en GitHub o contactarme por LinkedIn.{% endif %}</p>
+      <p class="section-intro">{% if page.lang == 'en' %}You can explore my work on GitHub or get in touch through LinkedIn.{% else %}Podés encontrar mi trabajo en GitHub o contactarme por LinkedIn.{% endif %}</p>
       <div class="contact-actions">
         <a class="button" href="{{ site.data.profile.linkedin }}" rel="me noopener">LinkedIn</a>
         <a class="button button-secondary" href="{{ site.data.profile.github }}" rel="me noopener">GitHub</a>

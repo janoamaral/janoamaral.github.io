@@ -3,7 +3,7 @@ layout: page
 lang: en
 title: About me
 eyebrow: Alejandro Amaral / Jano
-description: Software engineer, tool builder, and lifelong learner based in Bolívar, Argentina.
+description: Systems analyst, tool builder, and lifelong learner based in Bolívar, Argentina.
 permalink: /en/about/
 translation: /about/
 ---
@@ -12,7 +12,7 @@ translation: /about/
 
 I'm Alejandro, also known as Jano. I have spent more than 15 years building software across architecture, backend engineering, infrastructure, and technical leadership. I care most about systems that survive their first deployment: clear boundaries, observable operations, and decisions a team can explain and sustain.
 
-My path includes production platforms, systems for regional organizations, local infrastructure, integrations, and developer tools. I prefer to explain that work through problems, constraints, and decisions rather than a list of technologies without context.
+Over these years I've worked on production platforms, systems for regional organizations, local infrastructure, integrations, and developer tools. I prefer to explain that work through problems, constraints, and decisions rather than a list of technologies without context.
 
 ## Tools and community
 

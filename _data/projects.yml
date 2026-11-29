@@ -6,8 +6,8 @@
   display_order: 1
   technologies: [Shell, Bash, tmux]
   summary:
-    es: Plugin configurable de tmux con variantes visuales, widgets contextuales y una comunidad activa de contribuidores.
-    en: A configurable tmux plugin with visual variants, contextual widgets, and an active contributor community.
+    es: "Lo empecé para tener un tmux que se sintiera mío: personalización visual, widgets de Git, red y sesiones, y una estructura pensada para contribuidores. Hoy lo usa gente de todo el mundo y hay proyectos derivados que lo reconocen como su fuente."
+    en: "I started it to have a tmux that felt like mine: visual customization, Git, network, and session widgets, and a structure built for contributors. Today people all over the world use it, and derivative projects credit it as their source."
   metrics:
     stars: 582
     forks: 159
@@ -21,8 +21,8 @@
   display_order: 2
   technologies: [Docker, Coder, Linux]
   summary:
-    es: Entorno remoto reproducible que separa la terminal local del workspace, toolchain y runtime de desarrollo.
-    en: A reproducible remote environment that separates the local terminal from the development workspace, toolchain, and runtime.
+    es: "Mi entorno de desarrollo reproducible: separo la terminal local del workspace remoto con Coder y Docker, con la toolchain lista para trabajar desde cualquier máquina."
+    en: "My reproducible development environment: I split the local terminal from a remote Coder + Docker workspace, with the toolchain ready to go on any machine."
   metrics:
     stars: 2
     forks: 0
@@ -36,8 +36,8 @@
   display_order: 3
   technologies: [Shell, Node.js, Linux]
   summary:
-    es: Automatización para desplegar y operar aplicaciones Node.js sobre infraestructura Linux con VestaCP.
-    en: Automation for deploying and operating Node.js applications on VestaCP-based Linux infrastructure.
+    es: "La escribí para automatizar el despliegue y la operación de apps Node.js sobre VestaCP, la misma clase de infraestructura de hosting que administraba con Lógico."
+    en: "I wrote it to automate deploying and running Node.js apps on VestaCP — the same kind of hosting infrastructure I ran at Lógico."
   metrics:
     stars: 112
     forks: 66
@@ -51,8 +51,8 @@
   display_order: 4
   technologies: [Xresources, Shell, Unix]
   summary:
-    es: Colección reutilizable de configuraciones visuales para terminales Unix y Linux.
-    en: A reusable collection of visual configurations for Unix and Linux terminals.
+    es: "Colección de temas Xresources que mantengo para rxvt/urxvt y xterm: configuración de terminal Unix lista para reutilizar."
+    en: "A collection of Xresources themes I maintain for rxvt/urxvt and xterm: reusable Unix terminal configuration."
   metrics:
     stars: 317
     forks: 37
@@ -67,8 +67,8 @@
   display_order: 5
   technologies: [Vim, tmux, Xresources]
   summary:
-    es: Familia visual inspirada en la escritura enfocada, con soporte para Vim, tmux y terminales.
-    en: A focused-writing visual family for Vim, tmux, and terminal environments.
+    es: Familia visual inspirada en iA Writer que armé para Vim, tmux y terminales. Hoy está archivada; la dejo pública porque sigue siendo parte del recorrido.
+    en: A visual family inspired by iA Writer that I built for Vim, tmux, and terminals. It is archived now; I keep it public because it is still part of the journey.
   metrics:
     stars: 158
     forks: 10
@@ -87,8 +87,8 @@
   display_order: 6
   technologies: [Go, TUI, Ollama]
   summary:
-    es: Experimento de tooling en Go que integra Ollama con un flujo de terminal y Zsh.
-    en: A Go tooling experiment connecting Ollama with terminal and Zsh workflows.
+    es: "Experimento en Go: una TUI para correr modelos locales con Ollama sin salir de mi flujo de Zsh."
+    en: "A Go experiment: a TUI to run local Ollama models without leaving my Zsh flow."
   metrics:
     stars: 2
     observed_on: '2026-11-18'
@@ -101,8 +101,8 @@
   display_order: 7
   technologies: [Vim Script, Vim]
   summary:
-    es: Tema de Vim de la familia Typewriter, agrupado con el proyecto principal para evitar duplicar su historia.
-    en: The Vim theme in the Typewriter family, grouped with the main project to avoid duplicating its story.
+    es: El tema de Vim de la familia Typewriter; lo agrupo con el proyecto principal para no contar dos veces el mismo trabajo.
+    en: The Vim theme in the Typewriter family; I group it with the main project so the same work is not counted twice.
   metrics:
     stars: 74
     forks: 5

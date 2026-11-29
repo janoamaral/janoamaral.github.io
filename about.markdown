@@ -4,7 +4,7 @@ lang: es
 translation: /en/about/
 title: Sobre mí
 eyebrow: Alejandro Amaral / Jano
-description: Ingeniero de software, constructor de herramientas y aprendiz permanente desde Bolívar, Argentina.
+description: Analista de sistemas, constructor de herramientas y aprendiz permanente desde Bolívar, Argentina.
 permalink: /about/
 ---
 
@@ -12,7 +12,7 @@ permalink: /about/
 
 Soy Alejandro, también conocido como Jano. Llevo más de 15 años construyendo software y trabajando entre arquitectura, backend, infraestructura y liderazgo técnico. Me interesan especialmente los sistemas que sobreviven al primer deployment: límites claros, operación observable y decisiones que el equipo pueda explicar y sostener.
 
-Mi recorrido incluye plataformas de producción, sistemas para organizaciones regionales, infraestructura local, integraciones y herramientas de desarrollo. Prefiero contar ese trabajo a través del problema, las restricciones y las decisiones, no mediante una lista de tecnologías sin contexto.
+En estos años trabajé en plataformas de producción, sistemas para organizaciones regionales, infraestructura local, integraciones y herramientas de desarrollo. Prefiero contar ese trabajo por el problema, las restricciones y las decisiones, no con una lista de tecnologías sin contexto.
 
 ## Herramientas y comunidad
 

@@ -1,11 +1,11 @@
 <section class="hero" aria-labelledby="hero-title">
   <div>
-    <div class="eyebrow">Alejandro Amaral / Software Engineering</div>
-    <h1 id="hero-title">{% if page.lang == 'en' %}I design systems. I build solutions.{% else %}Diseño sistemas. Construyo soluciones.{% endif %}</h1>
+    <div class="eyebrow">{% if page.lang == 'en' %}Alejandro Amaral / Systems Analyst & Tech Lead{% else %}Alejandro Amaral / Analista de Sistemas & Tech Lead{% endif %}</div>
+    <h1 id="hero-title">{% if page.lang == 'en' %}I build systems that work in production.{% else %}Construyo sistemas que funcionan en producción.{% endif %}</h1>
     <p class="hero-lead">{{ site.data.profile.lead[page.lang] }}</p>
     <div class="hero-actions">
       <a class="button" href="{{ site.data.profile.linkedin }}" rel="me noopener">{% if page.lang == 'en' %}Connect on LinkedIn{% else %}Conectemos en LinkedIn{% endif %}</a>
-      <a class="button button-secondary" href="{% if page.lang == 'en' %}{{ '/en/projects/' | relative_url }}{% else %}{{ '/proyectos/' | relative_url }}{% endif %}">{% if page.lang == 'en' %}Explore projects{% else %}Ver proyectos{% endif %}</a>
+      <a class="button button-secondary" href="{% if page.lang == 'en' %}{{ '/en/projects/' | relative_url }}{% else %}{{ '/proyectos/' | relative_url }}{% endif %}">{% if page.lang == 'en' %}See my projects{% else %}Ver mis proyectos{% endif %}</a>
       <a class="button button-secondary" href="{{ site.data.profile.github }}" rel="me noopener">GitHub</a>
     </div>
   </div>

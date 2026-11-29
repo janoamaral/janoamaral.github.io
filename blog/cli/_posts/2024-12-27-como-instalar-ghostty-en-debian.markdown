@@ -1,6 +1,7 @@
 ---
 layout: post
 lang: es
+locale: es
 translation: /en/blog/cli/2024/12/27/building-ghostty-on-debian.html
 title: "Compilar Ghostty en Debian"
 intro: 'Ghostty es un nuevo terminal emulator escrito en Zig que fue lanzado

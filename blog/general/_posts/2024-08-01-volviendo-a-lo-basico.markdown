@@ -1,6 +1,7 @@
 ---
 layout: post
 lang: es
+locale: es
 translation: /en/blog/general/2024/08/01/back-to-basics.html
 title: "Volviendo a lo básico"
 intro: 'Después de varios años de crear blogs en diferentes tecnologías decidí volver al primer amor: Jekyll y GitHub pages.'
