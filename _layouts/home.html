@@ -54,6 +54,7 @@ layout: default
   <div class="hero-actions">
     <a class="button button-secondary" href="{% if page.lang == 'en' %}{{ '/en/projects/' | relative_url }}{% else %}{{ '/proyectos/' | relative_url }}{% endif %}">{% if page.lang == 'en' %}See all my projects{% else %}Ver todos los proyectos{% endif %} →</a>
   </div>
+  {% include stargazer-companies.html %}
 </section>
 
 <section class="section" aria-labelledby="capabilities-title">

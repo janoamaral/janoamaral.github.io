@@ -51,6 +51,7 @@ exclude:
   - postcss.config.js
   - tailwind.config.js
   - yarn.lock
+  - scripts
 
 premonition:
   types:
