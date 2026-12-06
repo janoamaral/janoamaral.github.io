@@ -745,7 +745,7 @@ video {
   gap: 0.4rem;
   margin: 1.5rem 0;
   padding: 0;
-  list-style: none;
+  list-style: none !important;
 }
 
 .project-tech li {
@@ -1188,7 +1188,7 @@ video {
   }
 }
 
-.article ul li::marker,
+.article ul li::marker not(.project-tech),
 .article ol li::marker {
     color: #E76938;
 }
