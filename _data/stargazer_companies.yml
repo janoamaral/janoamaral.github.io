@@ -1,0 +1,51 @@
+# Empresas reconocibles cuyos ingenieros (según el campo público `company` de su
+# perfil de GitHub) dieron ★ a los proyectos open source del autor.
+#
+# Universo del análisis: únicamente repositorios originales creados por el autor
+# o bajo la organización Lógico — sin forks ni copias de proyectos de terceros.
+# Cada entrada de `backed_by` registra el stargazer concreto y el repositorio
+# original que respalda la empresa (auditoría; no se renderiza).
+# Para regenerar el análisis: scripts/analyze-stargazers.sh (requiere `gh` autenticado).
+observed_on: '2026-12-05'
+method: >
+  Stargazers de los 7 repositorios originales del catálogo
+  (janoamaral/tokyo-night-tmux, janoamaral/Xresources-themes,
+  janoamaral/ENIAC-dev-environment, janoamaral/sparkle-cli, logico/typewriter,
+  logico/vestacp-nodejs, logico/typewriter-vim) vía GraphQL paginado de la API
+  pública de GitHub, leyendo login y company declarada en cada perfil público.
+items:
+  - name: Google
+    domain: https://www.google.com
+    icon: google
+    stargazers: 5
+    backed_by:
+      - { login: rmachuca89, repo: janoamaral/tokyo-night-tmux }
+      - { login: fsareshwala, repo: janoamaral/Xresources-themes }
+      - { login: gdeangelis, repo: janoamaral/Xresources-themes }
+      - { login: sebastianvera, repo: logico/typewriter }
+      - { login: i3d, repo: logico/typewriter-vim }
+  - name: Microsoft
+    domain: https://www.microsoft.com
+    icon: microsoft
+    stargazers: 1
+    backed_by:
+      - { login: penso, repo: janoamaral/tokyo-night-tmux }
+  - name: Meta
+    domain: https://about.meta.com
+    icon: meta
+    stargazers: 2
+    backed_by:
+      - { login: declancm, repo: janoamaral/tokyo-night-tmux }
+      - { login: jacdebug, repo: logico/typewriter }
+  - name: Apple
+    domain: https://www.apple.com
+    icon: apple
+    stargazers: 1
+    backed_by:
+      - { login: myusuf3, repo: janoamaral/tokyo-night-tmux }
+  - name: Netflix
+    domain: https://www.netflix.com
+    icon: netflix
+    stargazers: 1
+    backed_by:
+      - { login: amir20, repo: janoamaral/tokyo-night-tmux }

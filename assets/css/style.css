@@ -595,6 +595,86 @@ video {
   text-transform: uppercase;
 }
 
+/* Franja de empresas stargazers (cierre de la sección Open source) */
+.stargazer-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: 4.0rem;
+  border-top: 1px solid var(--border);
+}
+
+.stargazer-heading {
+  max-width: 64ch;
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  text-align: center;
+}
+
+.stargazer-companies {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem clamp(1.15rem, 2.5vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stargazer-companies li {
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .stargazer-companies {
+    column-gap: 0;
+  }
+
+  .stargazer-companies li + li::before {
+    content: "";
+    width: 1px;
+    height: 1.5rem;
+    background: var(--border);
+    margin-inline: 2.75rem;
+  }
+}
+
+.stargazer-company {
+  display: inline-flex;
+  align-items: center;
+  color: var(--subtle);
+  transition: color 0.3s var(--ease);
+}
+
+.stargazer-company svg {
+  height: 2rem;
+  width: auto;
+  fill: currentColor;
+}
+
+/* Compensación óptica por marca: iguala el peso visual (tinta medida por logo con Playwright) */
+.stargazer-company--apple svg { height: 2.375rem; }
+.stargazer-company--google svg { height: 2rem; }
+.stargazer-company--microsoft svg { height: 1.75rem; }
+.stargazer-company--meta svg { height: 1.7rem; }
+.stargazer-company--netflix svg { height: 1.7rem; }
+
+.stargazer-company:hover,
+.stargazer-company:focus-visible {
+  color: var(--text);
+}
+
+.stargazer-note {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
 .about-list {
   margin-block: 1rem;
   padding-left: 1.5rem;

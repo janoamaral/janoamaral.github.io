@@ -1,0 +1,14 @@
+<div class="stargazer-strip">
+  <p class="stargazer-heading">{% if page.lang == 'en' %}Engineers from these companies use my open source tools{% else %}Ingenieros de estas empresas utilizan mis herramientas open source{% endif %}</p>
+  <ul class="stargazer-companies">
+    {% for company in site.data.stargazer_companies.items %}
+    {% assign icon_file = company.icon | prepend: 'companies/' | append: '.svg' %}
+    <li>
+      <a class="stargazer-company stargazer-company--{{ company.icon }}" href="{{ company.domain }}" aria-label="{{ company.name }}" rel="noopener">
+        {% include {{ icon_file }} %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="stargazer-note">{% if page.lang == 'en' %}Based on GitHub statistics{% else %}Basado en estadísticas de GitHub{% endif %}</p>
+</div>
