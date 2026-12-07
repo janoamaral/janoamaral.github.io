@@ -4,7 +4,8 @@
 {% else %}
   {% assign meta_title = page.title | default: site.title %}
 {% endif %}
-{% assign canonical_url = page.url | absolute_url %}
+{% assign canonical_path = page.url | remove: 'index.html' %}
+{% assign canonical_url = canonical_path | absolute_url %}
 {% if page.hero %}
   {% assign social_image_path = '/assets/images/blog' | append: page.hero %}
   {% assign social_image = social_image_path | absolute_url %}

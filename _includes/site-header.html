@@ -1,3 +1,32 @@
+{% assign translation_url = page.translation %}
+{% assign alternate_lang = 'en' %}
+{% if page.lang == 'en' %}{% assign alternate_lang = 'es' %}{% endif %}
+
+{% comment %}
+  Language switch with context preservation.
+  - Dossier with counterpart: link to the equivalent dossier (set per doc via `translation` front matter).
+  - Dossier without counterpart: explicit fallback to the other language's project index.
+  - Paginated index (translation_context: pagination): keep page N when it exists in the
+    other language, else fall back to that language's page 1.
+{% endcomment %}
+{% if page.layout == 'project' and translation_url == nil %}
+  {% if alternate_lang == 'en' %}{% assign translation_url = '/en/projects/' %}{% else %}{% assign translation_url = '/proyectos/' %}{% endif %}
+{% endif %}
+{% if page.translation_context == 'pagination' and paginator.total_pages > 1 and paginator.page > 1 %}
+  {% assign other_docs = site.projects | where: 'locale', alternate_lang | where: 'published', true | size %}
+  {% assign other_per_page = paginator.per_page | times: 1.0 %}
+  {% assign other_pages = other_docs | divided_by: other_per_page | ceil %}
+  {% if paginator.page <= other_pages %}
+    {% if alternate_lang == 'en' %}
+      {% assign translation_url = '/en/projects/page/' | append: paginator.page | append: '/' %}
+    {% else %}
+      {% assign translation_url = '/proyectos/pagina/' | append: paginator.page | append: '/' %}
+    {% endif %}
+  {% else %}
+    {% if alternate_lang == 'en' %}{% assign translation_url = '/en/projects/' %}{% else %}{% assign translation_url = '/proyectos/' %}{% endif %}
+  {% endif %}
+{% endif %}
+
 <header class="site-header">
   <a class="site-brand" href="{% if page.lang == 'en' %}{{ '/en/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">
     Alejandro Amaral
@@ -10,8 +39,8 @@
         {% endfor %}
       </ul>
     </nav>
-    {% if page.translation %}
-      <a class="language-link" href="{{ page.translation | relative_url }}" hreflang="{% if page.lang == 'en' %}es{% else %}en{% endif %}">
+    {% if translation_url %}
+      <a class="language-link" href="{{ translation_url | relative_url }}" hreflang="{{ alternate_lang }}">
         {% if page.lang == 'en' %}ES{% else %}EN{% endif %}
       </a>
     {% endif %}
@@ -29,8 +58,8 @@
           {% endfor %}
         </ul>
       </nav>
-      {% if page.translation %}
-        <a class="language-link" href="{{ page.translation | relative_url }}" hreflang="{% if page.lang == 'en' %}es{% else %}en{% endif %}">
+      {% if translation_url %}
+        <a class="language-link" href="{{ translation_url | relative_url }}" hreflang="{{ alternate_lang }}">
           {% if page.lang == 'en' %}ES{% else %}EN{% endif %}
         </a>
       {% endif %}

@@ -1,0 +1,111 @@
+---
+layout: default
+---
+{% assign meta = site.data.projects | where: "id", page.project_id | first %}
+{% assign category = site.data.taxonomy.categories | where: "id", page.category | first %}
+{% assign breadcrumb_label = 'Proyectos' %}
+{% if page.lang == 'en' %}{% assign breadcrumb_label = 'Projects' %}{% endif %}
+{% assign index_url = '/proyectos/' %}
+{% if page.lang == 'en' %}{% assign index_url = '/en/projects/' %}{% endif %}
+
+<article class="project-dossier">
+  <header class="page-header">
+    <nav class="breadcrumb" aria-label="{% if page.lang == 'en' %}Breadcrumb{% else %}Ruta de navegación{% endif %}">
+      <a href="{{ '/' | relative_url }}">{% if page.lang == 'en' %}Home{% else %}Inicio{% endif %}</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ index_url | relative_url }}">{{ breadcrumb_label }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ page.title }}</span>
+    </nav>
+    <div class="eyebrow">
+      {{ category.label[page.lang] | default: page.category }}
+      {% if meta.tags contains 'local-ai' %}<span class="tag tag-local-ai">{{ site.data.taxonomy.tags.local-ai.label }}</span>{% endif %}
+      {% if meta.status == 'archived' %} · {% if page.lang == 'en' %}Archived{% else %}Archivado{% endif %}{% endif %}
+    </div>
+    <h1 class="page-title">{{ page.heading | default: page.title }}</h1>
+    {% if page.tagline %}<p class="page-lead">{{ page.tagline }}</p>{% endif %}
+    <div class="dossier-actions">
+      <a class="button" href="{{ meta.repository }}" rel="noopener">{% if page.lang == 'en' %}View code on GitHub{% else %}Ver código en GitHub{% endif %} ↗</a>
+      {% if meta.homepage %}
+        <a class="button button-secondary" href="{{ meta.homepage }}" rel="noopener">{% if page.lang == 'en' %}Documentation{% else %}Documentación{% endif %} ↗</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="section page-content dossier-body">
+    {% if page.summary %}
+      <section aria-label="{% if page.lang == 'en' %}Overview{% else %}Resumen{% endif %}">
+        <p class="dossier-summary">{{ page.summary }}</p>
+      </section>
+    {% endif %}
+
+    {% if page.capabilities %}
+      <section aria-labelledby="capabilities-title" class="dossier-section">
+        <h2 id="capabilities-title">{% if page.lang == 'en' %}Capabilities{% else %}Capacidades{% endif %}</h2>
+        <div class="project-grid">
+          {% for capability in page.capabilities %}
+            <div class="project-card">
+              <div class="project-category">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</div>
+              <h3>{{ capability.title }}</h3>
+              <p>{{ capability.description }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    {% if page.architecture_text %}
+      <section aria-labelledby="architecture-title" class="dossier-section">
+        <h2 id="architecture-title">{% if page.lang == 'en' %}How it works{% else %}Cómo funciona{% endif %}</h2>
+        <p>{{ page.architecture_text }}</p>
+      </section>
+    {% endif %}
+
+    <section aria-labelledby="about-title" class="dossier-section">
+      <h2 id="about-title">{% if page.lang == 'en' %}Notes{% else %}Notas{% endif %}</h2>
+      {{ content }}
+    </section>
+
+    <aside class="dossier-facts" aria-labelledby="facts-title">
+      <h2 id="facts-title">{% if page.lang == 'en' %}Technical facts{% else %}Datos técnicos{% endif %}</h2>
+      <dl class="facts-list">
+        {% if meta.technologies %}
+          <div class="fact-row">
+            <dt>{% if page.lang == 'en' %}Stack{% else %}Stack{% endif %}</dt>
+            <dd>{{ meta.technologies | join: ', ' }}</dd>
+          </div>
+        {% endif %}
+        {% if meta.license and meta.license != 'NOASSERTION' %}
+          <div class="fact-row">
+            <dt>License</dt>
+            <dd>{{ meta.license }}</dd>
+          </div>
+        {% endif %}
+        <div class="fact-row">
+          <dt>{% if page.lang == 'en' %}Last verified{% else %}Última verificación{% endif %}</dt>
+          <dd><time datetime="{{ meta.verified_at }}">{{ meta.verified_at }}</time></dd>
+        </div>
+        {% if meta.metrics and meta.metrics.observed_on %}
+          <div class="fact-row">
+            <dt>{% if page.lang == 'en' %}Adoption{% else %}Adopción{% endif %}</dt>
+            <dd>{{ meta.metrics.stars }} ★{% if meta.metrics.forks != nil %} · {{ meta.metrics.forks }} forks{% endif %} ({% if page.lang == 'en' %}observed{% else %}observado{% endif %} {{ meta.metrics.observed_on }})</dd>
+          </div>
+        {% endif %}
+      </dl>
+    </aside>
+
+    <section aria-labelledby="resources-title" class="dossier-section">
+      <h2 id="resources-title">{% if page.lang == 'en' %}Resources{% else %}Recursos{% endif %}</h2>
+      <ul class="resource-list">
+        <li><a href="{{ meta.repository }}" rel="noopener">{{ meta.repository | remove: 'https://github.com/' }} ↗</a></li>
+        {% if meta.homepage %}
+          <li><a href="{{ meta.homepage }}" rel="noopener">{% if page.lang == 'en' %}Project site / docs{% else %}Sitio / documentación{% endif %} ↗</a></li>
+        {% endif %}
+        {% for related in meta.related_repositories %}
+          <li><a href="{{ related.url }}" rel="noopener">{{ related.name }} ↗</a></li>
+        {% endfor %}
+      </ul>
+      <p><a href="{{ index_url | relative_url }}">← {% if page.lang == 'en' %}Back to project index{% else %}Volver al catálogo{% endif %}</a></p>
+    </section>
+  </div>
+</article>

@@ -1,110 +1,222 @@
+# Shared project facts — single source of truth for verifiable metadata.
+# Editorial copy (summaries below are legacy until the dossier migration)
+# moves to _projects/ collection docs. Metrics always carry observed_on.
+# Invariant: priority values are unique; ordering = featured band first,
+# then priority desc, slug asc as documented tie-break (unreachable while
+# priorities stay unique).
+# verified_at: 2026-12-07 via GitHub API + authenticated gh api.
+
 - id: tokyo-night-tmux
   name: Tokyo Night Tmux
   repository: https://github.com/janoamaral/tokyo-night-tmux
-  category: Developer Tooling
+  homepage: https://github.com/janoamaral/tokyo-night-tmux/wiki
+  category: developer-tooling
   featured: true
+  priority: 100
   display_order: 1
   technologies: [Shell, Bash, tmux]
+  tags: []
+  license: NOASSERTION
+  verified_at: '2026-12-07'
+  evidence:
+    - note: README documents multi-platform install (macOS, Arch, Ubuntu, Alpine) and Nerd Fonts v3+/Bash 4.2+ requirements
+      url: https://github.com/janoamaral/tokyo-night-tmux#readme
+    - note: Preview screenshot shipped in repo (snaps/logico.png)
+      url: https://github.com/janoamaral/tokyo-night-tmux/blob/master/snaps/logico.png
+    - note: CI badge (pre-commit workflow) on master
+      url: https://github.com/janoamaral/tokyo-night-tmux/actions/workflows/pre-commit.yml
   summary:
     es: "Empezó como un tmux que se sintiera mío y terminó siendo un proyecto modular: widgets de Git, red y sesiones, documentación y una estructura pensada para contribuidores."
     en: "It started as a tmux that felt like mine and ended up a modular project: Git, network, and session widgets, documentation, and a structure built for contributors."
   metrics:
-    stars: 582
-    forks: 159
-    observed_on: '2026-11-18'
+    stars: 584
+    forks: 161
+    observed_on: '2026-12-07'
   status: public
-- id: eniac-development-environment
+
+- id: eniac-dev-environment
   name: ENIAC Development Environment
   repository: https://github.com/janoamaral/ENIAC-dev-environment
-  category: Platform / DevEx
+  category: platform-infra
   featured: true
+  priority: 90
   display_order: 2
-  technologies: [Docker, Coder, Linux]
+  technologies: [Docker, Coder, Ubuntu]
+  tags: []
+  license: null
+  verified_at: '2026-12-07'
+  evidence:
+    - note: README states reproducible Ubuntu LTS base for Coder workspaces with persistent $HOME and non-root user
+      url: https://github.com/janoamaral/ENIAC-dev-environment#readme
+    - note: README lists toolchain (Node.js, TypeScript, Go, Neovim, Zsh, zoxide, fzf, screen) with AI tooling managed outside the image layer
+      url: https://github.com/janoamaral/ENIAC-dev-environment#readme
   summary:
     es: "Mi entorno de desarrollo reproducible: separo la terminal local del workspace remoto con Coder y Docker, con la toolchain lista para trabajar desde cualquier máquina."
     en: "My reproducible development environment: I split the local terminal from a remote Coder + Docker workspace, with the toolchain ready to go on any machine."
   metrics:
     stars: 2
     forks: 0
-    observed_on: '2026-11-18'
+    observed_on: '2026-12-07'
   status: public
-- id: vestacp-nodejs
-  name: VestaCP Node.js
-  repository: https://github.com/logico/vestacp-nodejs
-  category: Infrastructure Automation
-  featured: true
-  display_order: 3
-  technologies: [Shell, Node.js, Linux]
-  summary:
-    es: "La escribí para automatizar el despliegue y la operación de apps Node.js sobre VestaCP, la misma clase de infraestructura de hosting que administraba con Lógico."
-    en: "I wrote it to automate deploying and running Node.js apps on VestaCP — the same kind of hosting infrastructure I ran at Lógico."
-  metrics:
-    stars: 112
-    forks: 66
-    observed_on: '2026-11-18'
-  status: public
-- id: xresources-themes
-  name: Xresources Themes
-  repository: https://github.com/janoamaral/Xresources-themes
-  category: Unix Tooling
-  featured: false
-  display_order: 4
-  technologies: [Xresources, Shell, Unix]
-  summary:
-    es: "Colección de temas Xresources que mantengo para rxvt/urxvt y xterm: configuración de terminal Unix lista para reutilizar."
-    en: "A collection of Xresources themes I maintain for rxvt/urxvt and xterm: reusable Unix terminal configuration."
-  metrics:
-    stars: 317
-    forks: 37
-    observed_on: '2026-11-18'
-  status: public
-- id: typewriter
-  name: Typewriter
-  repository: https://github.com/logico/typewriter
-  related_repository: https://github.com/logico/typewriter-vim
-  category: Editor / Terminal Themes
-  featured: false
-  display_order: 5
-  technologies: [Vim, tmux, Xresources]
-  summary:
-    es: Familia visual inspirada en iA Writer que armé para Vim, tmux y terminales. Hoy está archivada; la dejo pública porque sigue siendo parte del recorrido.
-    en: A visual family inspired by iA Writer that I built for Vim, tmux, and terminals. It is archived now; I keep it public because it is still part of the journey.
-  metrics:
-    stars: 158
-    forks: 10
-    observed_on: '2026-11-18'
-  related_metrics:
-    name: Typewriter Vim
-    stars: 74
-    forks: 5
-    observed_on: '2026-11-18'
-  status: archived
+
 - id: sparkle-cli
   name: Sparkle CLI
   repository: https://github.com/janoamaral/sparkle-cli
-  category: AI / Developer Tooling
-  featured: false
-  display_order: 6
-  technologies: [Go, TUI, Ollama]
+  homepage: https://janoamaral.github.io/sparkle-cli/
+  category: cli-tui
+  featured: true
+  priority: 80
+  display_order: 3
+  technologies: [Go, Bubble Tea, Ollama, Zsh]
+  tags: [local-ai]
+  license: MIT
+  verified_at: '2026-12-07'
+  evidence:
+    - note: README documents Bubble Tea TUI speaking to Ollama over native HTTP with session memory and slash commands
+      url: https://github.com/janoamaral/sparkle-cli#readme
+    - note: README discloses personal project made 100% with AI assistance
+      url: https://github.com/janoamaral/sparkle-cli#about-this-project
+    - note: End-user documentation set (10 files under USER_DOCS/)
+      url: https://github.com/janoamaral/sparkle-cli/tree/main/USER_DOCS
   summary:
     es: "Experimento en Go: una TUI para correr modelos locales con Ollama sin salir de mi flujo de Zsh."
     en: "A Go experiment: a TUI to run local Ollama models without leaving my Zsh flow."
   metrics:
     stars: 2
-    observed_on: '2026-11-18'
+    forks: 0
+    observed_on: '2026-12-07'
   status: public
-- id: typewriter-vim
-  name: Typewriter Vim
-  repository: https://github.com/logico/typewriter-vim
-  category: Editor Themes
-  featured: false
-  display_order: 7
-  technologies: [Vim Script, Vim]
+
+- id: pseudo-coder
+  name: Pseudo Coder
+  repository: https://github.com/janoamaral/pseudo-coder
+  category: developer-tooling
+  featured: true
+  priority: 70
+  display_order: 4
+  technologies: [Lua, Neovim, Ollama]
+  tags: [local-ai]
+  license: null
+  verified_at: '2026-12-07'
+  evidence:
+    - note: README documents visual-mode pseudocode capture with non-blocking floating spinner and atomic undojoin edits
+      url: https://github.com/janoamaral/pseudo-coder#readme
+    - note: README documents modular backends (Ollama, Copilot CLI, OpenCode-compatible APIs)
+      url: https://github.com/janoamaral/pseudo-coder#backends
   summary:
-    es: El tema de Vim de la familia Typewriter; lo agrupo con el proyecto principal para no contar dos veces el mismo trabajo.
-    en: The Vim theme in the Typewriter family; I group it with the main project so the same work is not counted twice.
+    es: "Plugin de Neovim que traduce selecciones de pseudocódigo a código real mediante LLM locales, sin bloquear el editor."
+    en: "A Neovim plugin that translates pseudocode selections into real code via local LLMs, without blocking the editor."
   metrics:
-    stars: 74
-    forks: 5
-    observed_on: '2026-11-18'
-  status: grouped
+    stars: 1
+    forks: 0
+    observed_on: '2026-12-07'
+  status: public
+
+- id: vestacp-nodejs
+  name: VestaCP Node.js
+  repository: https://github.com/logico/vestacp-nodejs
+  category: automation
+  featured: false
+  priority: 60
+  display_order: 5
+  technologies: [Shell, Node.js, Linux]
+  tags: []
+  license: null
+  verified_at: '2026-12-07'
+  evidence:
+    - note: GitHub description — Run automatically Node.JS apps in VestaCP
+      url: https://github.com/logico/vestacp-nodejs
+  summary:
+    es: "La escribí para automatizar el despliegue y la operación de apps Node.js sobre VestaCP, la misma clase de infraestructura de hosting que administraba con Lógico."
+    en: "I wrote it to automate deploying and running Node.js apps on VestaCP — the same kind of hosting infrastructure I ran at Lógico."
+  metrics:
+    stars: 112
+    forks: 65
+    observed_on: '2026-12-07'
+  status: public
+
+- id: xresources-themes
+  name: Xresources Themes
+  repository: https://github.com/janoamaral/Xresources-themes
+  category: visual-themes
+  featured: false
+  priority: 50
+  display_order: 6
+  technologies: [Xresources, Shell, Unix]
+  tags: []
+  license: GPL-3.0
+  verified_at: '2026-12-07'
+  evidence:
+    - note: GitHub description — A big (huge) collection of rxvt / xterm terminal themes
+      url: https://github.com/janoamaral/Xresources-themes
+    - note: License GPL-3.0 detected by GitHub API
+      url: https://github.com/janoamaral/Xresources-themes/blob/master/LICENSE
+  summary:
+    es: "Colección de temas Xresources que mantengo para rxvt/urxvt y xterm: configuración de terminal Unix lista para reutilizar."
+    en: "A collection of Xresources themes I maintain for rxvt/urxvt and xterm: reusable Unix terminal configuration."
+  metrics:
+    stars: 318
+    forks: 37
+    observed_on: '2026-12-07'
+  status: public
+
+- id: gymbro
+  name: GymBro
+  repository: https://github.com/janoamaral/GymBro
+  category: web-mobile-app
+  featured: false
+  priority: 40
+  display_order: 7
+  technologies: [TypeScript, Next.js, Prisma]
+  tags: []
+  license: null
+  verified_at: '2026-12-07'
+  evidence:
+    - note: README is scope-honest — Next.js 16 + TypeScript foundation, Neon Postgres + Prisma 7, Auth0 base, plate loading calculator as first slice, unit tests
+      url: https://github.com/janoamaral/GymBro#readme
+  summary:
+    es: "Aplicación web mobile-first para registrar entrenamientos; base Next.js + TypeScript con calculadora de cargas como primer módulo."
+    en: "A mobile-first web app for logging workouts; a Next.js + TypeScript foundation with a plate-loading calculator as its first slice."
+  metrics:
+    stars: 1
+    forks: 0
+    observed_on: '2026-12-07'
+  status: public
+
+- id: typewriter
+  name: Typewriter
+  repository: https://github.com/logico/typewriter
+  category: visual-themes
+  featured: false
+  priority: 30
+  display_order: 8
+  technologies: [Vim, tmux, Xresources]
+  tags: []
+  license: NOASSERTION
+  verified_at: '2026-12-07'
+  related_repositories:
+    - name: Typewriter Vim
+      url: https://github.com/logico/typewriter-vim
+    - name: Typewriter GTK
+      url: https://github.com/logico/typewriter-gtk
+    - name: Typewriter tmux
+      url: https://github.com/logico/typewriter-tmux
+    - name: Typewriter Xresources
+      url: https://github.com/logico/typewriter-xresources
+    - name: Typewriter cmus
+      url: https://github.com/logico/typewriter-cmus
+    - name: Typewriter vifm
+      url: https://github.com/logico/typewriter-vifm
+  evidence:
+    - note: GitHub archived flag verified true on 2026-12-07 (archived repos are read-only)
+      url: https://github.com/logico/typewriter
+    - note: Description — iA Writer inspired color scheme with support for vim, airline, lightline, tmux and urxvt/xterm
+      url: https://github.com/logico/typewriter#readme
+  summary:
+    es: Familia visual inspirada en iA Writer que armé para Vim, tmux y terminales. Hoy está archivada; la dejo pública porque sigue siendo parte del recorrido.
+    en: A visual family inspired by iA Writer that I built for Vim, tmux, and terminals. It is archived now; I keep it public because it is still part of the journey.
+  metrics:
+    stars: 156
+    forks: 10
+    observed_on: '2026-12-07'
+  status: archived
