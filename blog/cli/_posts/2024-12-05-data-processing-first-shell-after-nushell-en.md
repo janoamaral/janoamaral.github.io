@@ -69,7 +69,7 @@ REST APIs and formats like JSON. Nushell is a joy
 http get https://restcountries.com/v3.1/all?fields=name | get name | select common nativeName | sort | first 3
 ```
 
-No need for `cURL` or `wget`, or remembering `jq`'s syntax — this shell
+No need for `cURL` or `wget`, or remembering `jq`'s syntax; this shell
 takes care of everything.
 
 **Intuitive integration with other tools**
@@ -93,7 +93,7 @@ means you can use Nushell for complex data processing tasks such as
 analysis, manipulation and data visualization.
 
 In my particular case, I'm going to keep using Zsh, but whenever I have to
-process information, this tool will be my first choice. And who knows —
+process information, this tool will be my first choice. And who knows,
 maybe I'll end up adopting it as my main shell?
 
 If you're used to traditional interpreters like Bash or Zsh, you may

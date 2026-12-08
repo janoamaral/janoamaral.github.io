@@ -198,7 +198,7 @@ to accept, but it's a change that's worth it.
 
 ## Back to the dumb terminal, almost
 
-It's not really that I'm going back to the dumb terminal — although I very well
+It's not really that I'm going back to the dumb terminal, although I very well
 could:
 a Raspberry Pi with a keyboard and a monitor would be enough to work. But
 it isn't the same. My local machine still has the usual tools,

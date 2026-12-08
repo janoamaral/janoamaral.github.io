@@ -1,0 +1,54 @@
+---
+layout: page
+lang: es
+title: Proyectos
+eyebrow: ÍNDICE DE PROYECTOS
+description: Herramientas, sistemas y experimentos de ingeniería que construyo y comparto, presentados por su valor técnico y no solo por popularidad.
+permalink: /proyectos/
+translation: /en/projects/
+translation_context: pagination
+path: pagination-projects-es
+pagination:
+  enabled: true
+  collection: projects
+  per_page: 6
+  sort_field: 'priority'
+  sort_reverse: true
+  permalink: '/pagina/:num/'
+  trail:
+    before: 2
+    after: 2
+  locale: es
+---
+
+
+{% if paginator.total_posts > 0 %}
+<div class="project-grid">
+  {% for project in paginator.posts %}
+    {% include projects/card.html project=project heading_level=2 %}
+  {% endfor %}
+</div>
+{% else %}
+<div class="section">
+  <h2>Catálogo en preparación</h2>
+  <p>Aún no hay fichas de proyectos publicadas en este idioma. Mientras tanto, mi trabajo está disponible directamente en <a href="https://github.com/janoamaral" rel="noopener">GitHub ↗</a>.</p>
+</div>
+{% endif %}
+
+{% if paginator.total_pages > 1 %}
+<nav class="pagination" aria-label="Paginación de proyectos">
+  {% if paginator.previous_page %}
+    <a class="pagination-link" rel="prev" href="{{ paginator.previous_page_path | remove: 'index.html' | relative_url }}">← Anterior</a>
+  {% endif %}
+  {% for trail in paginator.page_trail %}
+    {% if trail.num == paginator.page %}
+      <span class="pagination-current" aria-current="page">{{ trail.num }}</span>
+    {% else %}
+      <a class="pagination-link" href="{{ trail.path | remove: 'index.html' | relative_url }}">{{ trail.num }}</a>
+    {% endif %}
+  {% endfor %}
+  {% if paginator.next_page %}
+    <a class="pagination-link" rel="next" href="{{ paginator.next_page_path | remove: 'index.html' | relative_url }}">Siguiente →</a>
+  {% endif %}
+</nav>
+{% endif %}

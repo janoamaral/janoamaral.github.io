@@ -18,7 +18,7 @@ mejor flujo de trabajo local y generar código de la manera más rápida y
 eficiente posible. Terminé armando complejas configuraciones de `tmux` y `zsh`,
 con un montón de _plugins_ y _aliases_ para salir lo menos posible de la
 terminal. Me pasé a _Linux_ para poder personalizar el escritorio y hasta armé
-—literalmente, soldé todas las partes— mi propio teclado con atajos para
+(literalmente, soldé todas las partes) mi propio teclado con atajos para
 depender lo menos posible del mouse y ser lo más eficiente posible.
 
 Hace unos dos meses me di cuenta de que mi _workstation_ se estaba volviendo una

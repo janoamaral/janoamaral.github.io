@@ -1,7 +1,7 @@
 - company: EDP Agro S.A.
   period:
-    es: 01/2013 — 06/2021
-    en: 01/2013 — 06/2021
+    es: 01/2013 - 06/2021
+    en: 01/2013 - 06/2021
   role:
     es: SysAdmin
     en: SysAdmin
@@ -11,8 +11,8 @@
   approved: true
 - company: Cámara Comercial de Bolívar
   period:
-    es: 04/2017 — 06/2022
-    en: 04/2017 — 06/2022
+    es: 04/2017 - 06/2022
+    en: 04/2017 - 06/2022
   role:
     es: SysAdmin
     en: SysAdmin
@@ -22,8 +22,8 @@
   approved: true
 - company: Instituto Jesús Sacramentado
   period:
-    es: 01/2020 — 12/2022
-    en: 01/2020 — 12/2022
+    es: 01/2020 - 12/2022
+    en: 01/2020 - 12/2022
   role:
     es: SysAdmin
     en: SysAdmin
@@ -33,8 +33,8 @@
   approved: true
 - company: Zerouno Soluciones Informáticas
   period:
-    es: 01/2011 — 07/2014
-    en: 01/2011 — 07/2014
+    es: 01/2011 - 07/2014
+    en: 01/2011 - 07/2014
   role:
     es: Soporte IT (emprendimiento propio)
     en: IT support (own business)

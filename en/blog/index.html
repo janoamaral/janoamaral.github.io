@@ -5,6 +5,7 @@ title: Writing
 eyebrow: Alejandro Amaral / Blog
 description: Every article, from the most recent to the oldest.
 translation: /blog/
+path: pagination-blog-en
 pagination:
   enabled: true
   per_page: 3
@@ -16,6 +17,7 @@ pagination:
     after: 2
   locale: en
 ---
+
 
 <div class="article-grid">
   {% include article-list.html posts=paginator.posts limit=paginator.per_page %}

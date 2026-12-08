@@ -5,6 +5,7 @@ title: Artículos
 eyebrow: Alejandro Amaral / Blog
 description: Todos los artículos, del más reciente al más antiguo.
 translation: /en/blog/
+path: pagination-blog-es
 pagination:
   enabled: true
   per_page: 6
@@ -16,6 +17,7 @@ pagination:
     after: 2
   locale: es
 ---
+
 
 <div class="article-grid">
   {% include article-list.html posts=paginator.posts limit=paginator.per_page %}

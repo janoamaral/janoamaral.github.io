@@ -1,0 +1,21 @@
+{% assign project = include.project %}
+{% assign heading_level = include.heading_level | default: 3 %}
+{% assign meta = site.data.projects | where: "id", project.project_id | first %}
+{% assign category = site.data.taxonomy.categories | where: "id", project.category | first %}
+<article class="project-card">
+  <div class="project-category">
+    {{ category.label[page.lang] | default: project.category }}
+    {% if meta.tags contains 'local-ai' %}<span class="tag tag-local-ai">{{ site.data.taxonomy.tags.local-ai.label }}</span>{% endif %}
+  </div>
+  <h{{ heading_level }}>{{ project.title }}</h{{ heading_level }}>
+  {% if meta.status == 'archived' %}
+    <div class="meta status">{% if page.lang == 'en' %}Archived{% else %}Archivado{% endif %}</div>
+  {% endif %}
+  <p>{{ project.summary }}</p>
+  {% if meta.technologies %}
+    <ul class="project-tech" aria-label="{% if page.lang == 'en' %}Technologies{% else %}Tecnologías{% endif %}">
+      {% for technology in meta.technologies limit: 3 %}<li>{{ technology }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+  <a href="{{ project.url | relative_url }}">{% if page.lang == 'en' %}Explore project{% else %}Explorar proyecto{% endif %} ↗</a>
+</article>

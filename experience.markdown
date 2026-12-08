@@ -1,7 +1,7 @@
 ---
 layout: page
 lang: es
-title: Experiencia — Alejandro Amaral
+title: Experiencia | Alejandro Amaral
 heading: Experiencia
 eyebrow: Alejandro Amaral / Trayectoria
 lead: "Más de 15 años llevando sistemas desde el rack hasta el bidder: arquitectura, entrega y liderazgo técnico bajo restricciones reales."

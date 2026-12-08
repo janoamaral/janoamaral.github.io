@@ -1,0 +1,57 @@
+---
+layout: page
+lang: en
+title: Projects
+eyebrow: PROJECT INDEX
+description: Engineering tools, systems, and experiments I build and share, presented for their technical value rather than popularity alone.
+permalink: /en/projects/
+translation: /proyectos/
+translation_context: pagination
+path: pagination-projects-en
+pagination:
+  enabled: true
+  collection: projects
+  per_page: 6
+  sort_field: 'priority'
+  sort_reverse: true
+  permalink: '/page/:num/'
+  trail:
+    before: 2
+    after: 2
+  locale: en
+---
+
+
+{% if paginator.total_posts > 0 %}
+<p class="meta">
+  {{ paginator.total_posts }} {% if paginator.total_posts == 1 %}published dossier{% else %}published dossiers{% endif %}{% if paginator.total_pages > 1 %} · page {{ paginator.page }} of {{ paginator.total_pages }}{% endif %}
+</p>
+<div class="project-grid">
+  {% for project in paginator.posts %}
+    {% include projects/card.html project=project heading_level=2 %}
+  {% endfor %}
+</div>
+{% else %}
+<div class="section">
+  <h2>Catalog in preparation</h2>
+  <p>No project dossiers are published in this language yet. In the meantime, my work is available directly on <a href="https://github.com/janoamaral" rel="noopener">GitHub ↗</a>.</p>
+</div>
+{% endif %}
+
+{% if paginator.total_pages > 1 %}
+<nav class="pagination" aria-label="Project pagination">
+  {% if paginator.previous_page %}
+    <a class="pagination-link" rel="prev" href="{{ paginator.previous_page_path | remove: 'index.html' | relative_url }}">← Previous</a>
+  {% endif %}
+  {% for trail in paginator.page_trail %}
+    {% if trail.num == paginator.page %}
+      <span class="pagination-current" aria-current="page">{{ trail.num }}</span>
+    {% else %}
+      <a class="pagination-link" href="{{ trail.path | remove: 'index.html' | relative_url }}">{{ trail.num }}</a>
+    {% endif %}
+  {% endfor %}
+  {% if paginator.next_page %}
+    <a class="pagination-link" rel="next" href="{{ paginator.next_page_path | remove: 'index.html' | relative_url }}">Next →</a>
+  {% endif %}
+</nav>
+{% endif %}

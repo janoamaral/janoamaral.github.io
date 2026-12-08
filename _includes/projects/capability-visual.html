@@ -1,0 +1,16 @@
+<svg class="capability-drawing" viewBox="0 0 240 88" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="1.2">
+  {% case include.index %}
+  {% when 1 %}
+    <path d="M48 24H192M48 44H192M48 64H192"/>
+    <rect x="82" y="18" width="16" height="12" fill="var(--surface)"/><rect x="150" y="38" width="16" height="12" fill="var(--surface)"/><rect x="110" y="58" width="16" height="12" fill="var(--surface)"/>
+  {% when 2 %}
+    <rect x="94" y="22" width="52" height="44"/><path d="M42 12H64V44H94M42 76H64V44M146 44H176V12H198M176 44V76H198"/>
+    <circle cx="38" cy="12" r="4"/><circle cx="38" cy="76" r="4"/><circle cx="202" cy="12" r="4"/><circle cx="202" cy="76" r="4"/>
+  {% else %}
+    <path d="M40 44H200M190 36L200 44L190 52"/>
+    <rect x="56" y="24" width="40" height="40" fill="var(--surface)"/><rect x="136" y="24" width="40" height="40" fill="var(--surface)"/>
+    <path d="M66 44L74 52L86 36M146 44L154 52L166 36"/>
+  {% endcase %}
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+# Project categories (closed taxonomy) and badge labels.
+# Category ids drive visual strategy per the engineering dossier spec.
+categories:
+  - id: developer-tooling
+    label:
+      es: Developer tooling
+      en: Developer tooling
+  - id: platform-infra
+    label:
+      es: Plataforma / infraestructura
+      en: Platform / infrastructure
+  - id: cli-tui
+    label:
+      es: CLI / TUI
+      en: CLI / TUI
+  - id: visual-themes
+    label:
+      es: Temas visuales
+      en: Visual themes
+  - id: web-mobile-app
+    label:
+      es: Aplicación web / móvil
+      en: Web / mobile app
+  - id: automation
+    label:
+      es: Automatización
+      en: Automation
+
+tags:
+  local-ai:
+    label: LOCAL AI
+    style: outline
+    note: >
+      Rendered as a visual badge on cards and dossier mastheads when a project
+      uses local AI (e.g. Ollama, local LLM backends). Never inferred: set
+      explicitly in the project's tags list.

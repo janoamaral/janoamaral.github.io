@@ -1,0 +1,21 @@
+{% assign visual = site.data.project_visuals[page.project_id] %}
+<figure class="dossier-architecture">
+  <div class="architecture-nodes{% if visual.kind == 'palette' %} architecture-family{% endif %}">
+    {% for node in visual.nodes %}
+    <div class="architecture-node">
+      <span class="drawing-label">{{ forloop.index | prepend: '0' }}</span>
+      <svg viewBox="0 0 160 72" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+        {% if visual.kind == 'palette' %}
+          <rect x="32" y="18" width="36" height="36"/><rect x="62" y="10" width="36" height="36"/><rect x="92" y="18" width="36" height="36"/>
+        {% else %}
+          <rect x="48" y="14" width="64" height="44"/><path d="M32 36H48M112 36H128M70 27L80 36L70 45M88 45H98"/>
+        {% endif %}
+        </g>
+      </svg>
+      <h3>{{ node }}</h3>
+    </div>
+    {% endfor %}
+  </div>
+  <figcaption>{{ visual[page.lang] }}</figcaption>
+</figure>

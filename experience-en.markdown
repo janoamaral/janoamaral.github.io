@@ -1,7 +1,7 @@
 ---
 layout: page
 lang: en
-title: Experience — Alejandro Amaral
+title: Experience | Alejandro Amaral
 heading: Experience
 eyebrow: Alejandro Amaral / Career
 lead: "15+ years taking systems from the rack to the bidder: architecture, delivery, and technical leadership under real constraints."

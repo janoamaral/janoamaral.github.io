@@ -159,7 +159,7 @@ available options.
 ## Demo and configuration
 
 I'll leave a few videos so you can see what this new terminal is about and how
-to configure it. And that's all — happy hacking!
+to configure it. And that's all. Happy hacking!
 
 <a href="https://youtu.be/7Jon_cAK_to" class="lazy-youtube-embed">Ghostty Overview</a>
 

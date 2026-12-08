@@ -2,7 +2,7 @@
 # perfil de GitHub) dieron ★ a los proyectos open source del autor.
 #
 # Universo del análisis: únicamente repositorios originales creados por el autor
-# o bajo la organización Lógico — sin forks ni copias de proyectos de terceros.
+# o bajo la organización Lógico, sin forks ni copias de proyectos de terceros.
 # Cada entrada de `backed_by` registra el stargazer concreto y el repositorio
 # original que respalda la empresa (auditoría; no se renderiza).
 # Para regenerar el análisis: scripts/analyze-stargazers.sh (requiere `gh` autenticado).
