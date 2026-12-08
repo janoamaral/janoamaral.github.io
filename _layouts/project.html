@@ -41,7 +41,7 @@ layout: default
 
     {% if page.capabilities %}
       <section aria-labelledby="capabilities-title" class="dossier-section">
-        <h2 id="capabilities-title">{% if page.lang == 'en' %}Capabilities{% else %}Capacidades{% endif %}</h2>
+        <h2 id="capabilities-title" class="text-2xl mb-6 font-bold">{% if page.lang == 'en' %}Capabilities{% else %}Capacidades{% endif %}</h2>
         <div class="project-grid">
           {% for capability in page.capabilities %}
             <div class="project-card">
@@ -56,13 +56,13 @@ layout: default
 
     {% if page.architecture_text %}
       <section aria-labelledby="architecture-title" class="dossier-section">
-        <h2 id="architecture-title">{% if page.lang == 'en' %}How it works{% else %}Cómo funciona{% endif %}</h2>
+        <h2 id="architecture-title" class="text-2xl mb-6 font-bold">{% if page.lang == 'en' %}How it works{% else %}Cómo funciona{% endif %}</h2>
         <p>{{ page.architecture_text }}</p>
       </section>
     {% endif %}
 
     <section aria-labelledby="about-title" class="dossier-section">
-      <h2 id="about-title">{% if page.lang == 'en' %}Notes{% else %}Notas{% endif %}</h2>
+      <h2 id="about-title" class="text-2xl mb-6 font-bold">{% if page.lang == 'en' %}Notes{% else %}Notas{% endif %}</h2>
       {{ content }}
     </section>
 
@@ -95,7 +95,7 @@ layout: default
     </aside>
 
     <section aria-labelledby="resources-title" class="dossier-section">
-      <h2 id="resources-title">{% if page.lang == 'en' %}Resources{% else %}Recursos{% endif %}</h2>
+      <h2 id="resources-title" class="text-2xl mb-6 font-bold">{% if page.lang == 'en' %}Resources{% else %}Recursos{% endif %}</h2>
       <ul class="resource-list">
         <li><a href="{{ meta.repository }}" rel="noopener">{{ meta.repository | remove: 'https://github.com/' }} ↗</a></li>
         {% if meta.homepage %}
@@ -105,7 +105,7 @@ layout: default
           <li><a href="{{ related.url }}" rel="noopener">{{ related.name }} ↗</a></li>
         {% endfor %}
       </ul>
-      <p><a href="{{ index_url | relative_url }}">← {% if page.lang == 'en' %}Back to project index{% else %}Volver al catálogo{% endif %}</a></p>
+      <p class="mt-8"><a href="{{ index_url | relative_url }}">← {% if page.lang == 'en' %}Back to project index{% else %}Volver al catálogo{% endif %}</a></p>
     </section>
   </div>
 </article>
