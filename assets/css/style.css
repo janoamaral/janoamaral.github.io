@@ -1231,17 +1231,15 @@ video {
 }
 
 .dossier-summary {
-  max-width: var(--reading-width);
+  max-width: 85ch;
   margin: 0;
-  padding: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
-  border: 1px solid var(--border);
-  background: var(--bg);
   font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  color: var(--muted);
 }
 
 .dossier-body {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(2rem, 4vw, 4rem);
   align-items: start;
 }
@@ -1274,6 +1272,7 @@ video {
   .dossier-facts {
     position: static;
     grid-column: 1;
+    grid-row: auto;
   }
 }
 
@@ -1316,6 +1315,113 @@ video {
 .resource-list a:hover,
 .resource-list a:focus-visible {
   color: var(--accent-hover);
+}
+
+/* Industrial editorial composition, scoped to project dossiers. */
+.dossier-header { padding-bottom: 0; }
+.dossier-header .breadcrumb { margin-bottom: 2.5rem; }
+.dossier-masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  border-block: 1px solid var(--border);
+}
+.dossier-intro {
+  padding: clamp(1.5rem, 3vw, 3rem) clamp(1rem, 2vw, 2rem) 2.5rem 0;
+  align-self: center;
+  min-width: 0;
+}
+.drawing-label, .dossier-hero figcaption, .drawing-annotation {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+}
+.dossier-intro > .drawing-label { margin-bottom: 2rem; text-transform: uppercase; }
+.dossier-intro .page-title {
+  font-size: clamp(2.6rem, 4.8vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+  margin-block: 1rem 1.5rem;
+}
+.dossier-intro .page-lead { font-size: clamp(1rem, 1.4vw, 1.2rem); }
+.dossier-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  min-width: 0;
+}
+.dossier-drawing { width: 100%; height: auto; }
+.drawing-guides { stroke: var(--muted); stroke-width: 1; }
+.drawing-object { fill: var(--surface); stroke: var(--muted); stroke-width: 1.3; }
+.drawing-object text { fill: var(--text); stroke: none; font: 15px var(--font-mono); }
+.drawing-detail { fill: none; stroke: var(--muted); }
+.drawing-selection { fill: var(--elevated); stroke: var(--text); }
+.drawing-annotation { fill: var(--muted); stroke: none; font-size: 11px; }
+.drawing-annotation path { stroke: var(--muted); }
+.dossier-hero figcaption {
+  border-top: 1px solid var(--border);
+  padding: 1rem 1.5rem;
+}
+.dossier-hero figcaption span { color: var(--text); margin-right: 1rem; }
+.dossier-overview, .dossier-wide { grid-column: 1 / -1; }
+.dossier-wide > * { max-width: none; }
+.dossier-wide > p { max-width: 85ch; color: var(--muted); }
+.dossier-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+  margin-bottom: 1.75rem;
+  font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.dossier-section-title span { font: 0.75rem var(--font-mono); color: var(--muted); white-space: nowrap; }
+.capability-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--border); }
+.capability-module { padding: clamp(1.25rem, 2.5vw, 2rem); background: var(--surface); min-width: 0; }
+.capability-module + .capability-module { border-left: 1px solid var(--border); }
+.capability-module h3 { font-size: 1.15rem; font-weight: 500; margin-block: 1.5rem 0.75rem; }
+.capability-module p { color: var(--muted); font-size: 0.95rem; margin: 0; }
+.capability-drawing { width: 100%; height: 88px; margin-top: 1rem; color: var(--muted); }
+.dossier-architecture { margin: 0 0 2rem; background: var(--surface); border: 1px solid var(--border); padding: clamp(1.25rem, 3vw, 3rem); }
+.architecture-nodes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem; padding-block: 1rem 2rem; }
+.architecture-node { position: relative; border: 1px solid var(--muted); padding: 1rem; text-align: center; min-width: 0; }
+.architecture-node + .architecture-node::before { content: ""; position: absolute; width: 3rem; top: 50%; right: 100%; border-top: 1px solid var(--muted); }
+.architecture-node svg { width: 100%; height: 72px; color: var(--muted); }
+.architecture-node h3 { font: 0.95rem var(--font-mono); margin: 0; overflow-wrap: anywhere; }
+.architecture-family { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.architecture-family .architecture-node:first-child { grid-column: 1 / -1; }
+.architecture-family .architecture-node + .architecture-node::before { width: 0; height: 3rem; border-top: 0; border-left: 1px solid var(--muted); right: 50%; top: auto; bottom: 100%; }
+.dossier-architecture figcaption { color: var(--muted); font-size: 0.85rem; max-width: 85ch; border-top: 1px solid var(--border); padding-top: 1.25rem; }
+.dossier-narrative p { color: var(--muted); }
+.dossier-detail-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+.dossier-facts h2 { font-size: 1.15rem; margin-bottom: 1.5rem; }
+.fact-row + .fact-row { border-top: 1px solid var(--border); padding-top: 1rem; }
+.dossier-resources { border-top: 1px solid var(--border); padding-top: 2rem; }
+@media (max-width: 1023px) {
+  .dossier-masthead { grid-template-columns: minmax(0, 1fr); }
+  .dossier-intro { padding-right: 0; }
+  .dossier-intro .page-title { max-width: 16ch; }
+  .dossier-hero { border-left: 0; border-top: 1px solid var(--border); }
+  .dossier-drawing { max-height: 480px; }
+  .architecture-nodes { gap: 1.5rem; }
+  .architecture-node + .architecture-node::before { width: 1.5rem; }
+  .architecture-family .architecture-node + .architecture-node::before { width: 0; height: 1.5rem; }
+}
+@media (max-width: 767px) {
+  .dossier-detail-grid { grid-template-columns: minmax(0, 1fr); }
+  .capability-grid, .architecture-nodes { grid-template-columns: minmax(0, 1fr); }
+  .capability-module + .capability-module { border-left: 0; border-top: 1px solid var(--border); }
+  .architecture-node + .architecture-node::before { width: 0; height: 1.5rem; border-top: 0; border-left: 1px solid var(--muted); right: 50%; top: auto; bottom: 100%; }
+  .architecture-family .architecture-node + .architecture-node { margin-left: 1rem; }
+  .architecture-family .architecture-node + .architecture-node::before { right: auto; left: -1rem; top: -1.5rem; bottom: auto; height: calc(100% + 1.5rem); }
+  .architecture-family .architecture-node + .architecture-node::after { content: ""; position: absolute; width: 1rem; border-top: 1px solid var(--muted); right: 100%; top: 50%; }
+  .dossier-hero figcaption { font-size: 0.65rem; }
 }
 
 /* LOCAL AI badge — technical green outline, never the brand orange */

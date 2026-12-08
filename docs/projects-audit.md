@@ -147,7 +147,7 @@ Cross-language: ES and EN behave symmetrically in every scenario; language switc
 3. **Canonical cleanup** (`index.html` suffix stripped) in the shared social header — affects blog canonicals too, as a justified global fix.
 4. **GymBro published with scope-honest copy** (foundation + plate calculator per README; 5/3/1 framed as design inspiration per repo description, not as implemented automation).
 5. **Typewriter archived state shown** — it is a verified GitHub fact (flag archived:true), not an invented status; it does not conflict with the "all projects active unless stated" rule, which governs invented states.
-6. **Hero visuals deferred**: no image assets exist yet, so cards and dossiers use the spec-approved typographic placeholder. No synthetic screenshots or generated art were introduced.
+6. **Superseded by the visual implementation**: the initial dossier lacked hero graphics; deferral was not an approved completion of the visual requirements. Original conceptual SVG heroes and illustrated technical panels are now implemented. See `docs/projects-visuals.md` for provenance and verification.
 
 ### Pending editorial validations (owner review required)
 

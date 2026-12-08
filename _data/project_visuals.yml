@@ -1,0 +1,50 @@
+# Original conceptual diagrams, based on the public project descriptions and
+# evidence URLs in projects.yml. Not screenshots or deployment inventories.
+tokyo-night-tmux:
+  kind: terminal
+  labels: [tmux, Shell, Git, Widgets]
+  nodes: [tmux.conf, Shell, Widgets, tmux]
+  es: Configuración de tmux, scripts Shell y widgets componen la barra de estado.
+  en: tmux configuration, Shell scripts and widgets compose the status bar.
+eniac-dev-environment:
+  kind: infrastructure
+  labels: [Coder, Docker, Ubuntu, Toolchain]
+  nodes: [Terminal, Coder, Docker, Toolchain]
+  es: La terminal da acceso al workspace Coder con Docker y su toolchain de desarrollo.
+  en: The terminal accesses a Coder workspace with Docker and its development toolchain.
+sparkle-cli:
+  kind: terminal
+  labels: [Bubble Tea, Go, HTTP, Ollama]
+  nodes: [Zsh, Bubble Tea, HTTP, Ollama]
+  es: Zsh se integra con la TUI Bubble Tea, que conversa con Ollama por HTTP. Ollama puede ser local o remoto.
+  en: Zsh integrates with the Bubble Tea TUI, which communicates with Ollama over HTTP. Ollama can be local or remote.
+pseudo-coder:
+  kind: editor
+  labels: [Neovim, Lua, Ollama, Backends]
+  nodes: [Neovim, Lua, Backends, Neovim]
+  es: Una selección de Neovim pasa por el plugin Lua y el backend elegido; la respuesta vuelve al editor. Ollama es una de las opciones.
+  en: A Neovim selection passes through the Lua plugin and chosen backend; the response returns to the editor. Ollama is one option.
+vestacp-nodejs:
+  kind: infrastructure
+  labels: [VestaCP, Shell, Node.js, Linux]
+  nodes: [VestaCP, Shell, Node.js, Linux]
+  es: Relación conceptual entre VestaCP, la automatización Shell, las aplicaciones Node.js y el host Linux.
+  en: Conceptual relationship between VestaCP, Shell automation, Node.js applications and the Linux host.
+xresources-themes:
+  kind: palette
+  labels: [Xresources, rxvt, urxvt, xterm]
+  nodes: [Xresources, rxvt, urxvt, xterm]
+  es: Una colección de configuraciones visuales para rxvt, urxvt y xterm. Los tonos del dibujo son ilustrativos.
+  en: A collection of visual configurations for rxvt, urxvt and xterm. Diagram shades are illustrative.
+gymbro:
+  kind: application
+  labels: [Web, TypeScript, Next.js, Prisma]
+  nodes: [Web, Next.js, Prisma, PostgreSQL]
+  es: Esquema de las tecnologías de la aplicación web, desde la interfaz hasta la persistencia. No representa una pantalla del producto.
+  en: Overview of the web application's technologies, from interface to persistence. This is not a product screenshot.
+typewriter:
+  kind: palette
+  labels: [Typewriter, Vim, tmux, Xresources]
+  nodes: [Typewriter, Vim, tmux, Xresources]
+  es: Una familia visual compartida por Vim, tmux y Xresources. Los tonos del dibujo son ilustrativos.
+  en: A visual family shared by Vim, tmux and Xresources. Diagram shades are illustrative.

@@ -9,7 +9,7 @@ layout: default
 {% if page.lang == 'en' %}{% assign index_url = '/en/projects/' %}{% endif %}
 
 <article class="project-dossier">
-  <header class="page-header">
+  <header class="page-header dossier-header">
     <nav class="breadcrumb" aria-label="{% if page.lang == 'en' %}Breadcrumb{% else %}Ruta de navegación{% endif %}">
       <a href="{{ '/' | relative_url }}">{% if page.lang == 'en' %}Home{% else %}Inicio{% endif %}</a>
       <span aria-hidden="true">/</span>
@@ -17,6 +17,9 @@ layout: default
       <span aria-hidden="true">/</span>
       <span aria-current="page">{{ page.title }}</span>
     </nav>
+    <div class="dossier-masthead">
+    <div class="dossier-intro">
+    <p class="drawing-label">{% if page.lang == 'en' %}Engineering dossier{% else %}Ficha de ingeniería{% endif %} / {{ meta.display_order | prepend: '0' }}</p>
     <div class="eyebrow">
       {{ category.label[page.lang] | default: page.category }}
       {% if meta.tags contains 'local-ai' %}<span class="tag tag-local-ai">{{ site.data.taxonomy.tags.local-ai.label }}</span>{% endif %}
@@ -30,22 +33,31 @@ layout: default
         <a class="button button-secondary" href="{{ meta.homepage }}" rel="noopener">{% if page.lang == 'en' %}Documentation{% else %}Documentación{% endif %} ↗</a>
       {% endif %}
     </div>
+    </div>
+    {% if site.data.project_visuals[page.project_id] %}
+    <figure class="dossier-hero">
+      {% include projects/visual.html %}
+      <figcaption><span>FIG. 01</span> {% if page.lang == 'en' %}Conceptual illustration · not a screenshot{% else %}Ilustración conceptual · no es una captura{% endif %}</figcaption>
+    </figure>
+    {% endif %}
+    </div>
   </header>
 
   <div class="section page-content dossier-body">
     {% if page.summary %}
-      <section aria-label="{% if page.lang == 'en' %}Overview{% else %}Resumen{% endif %}">
+      <section class="dossier-overview" aria-label="{% if page.lang == 'en' %}Overview{% else %}Resumen{% endif %}">
         <p class="dossier-summary">{{ page.summary }}</p>
       </section>
     {% endif %}
 
     {% if page.capabilities %}
-      <section aria-labelledby="capabilities-title" class="dossier-section">
-        <h2 id="capabilities-title" class="text-2xl mb-6 font-bold">{% if page.lang == 'en' %}Capabilities{% else %}Capacidades{% endif %}</h2>
-        <div class="project-grid">
+      <section aria-labelledby="capabilities-title" class="dossier-section dossier-wide">
+        <h2 id="capabilities-title" class="dossier-section-title"><span>01 /</span> {% if page.lang == 'en' %}Capabilities{% else %}Capacidades{% endif %}</h2>
+        <div class="capability-grid">
           {% for capability in page.capabilities %}
-            <div class="project-card">
+            <div class="capability-module">
               <div class="project-category">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</div>
+              {% include projects/capability-visual.html index=forloop.index %}
               <h3>{{ capability.title }}</h3>
               <p>{{ capability.description }}</p>
             </div>
@@ -55,14 +67,16 @@ layout: default
     {% endif %}
 
     {% if page.architecture_text %}
-      <section aria-labelledby="architecture-title" class="dossier-section">
-        <h2 id="architecture-title" class="text-2xl mb-6 font-bold">{% if page.lang == 'en' %}How it works{% else %}Cómo funciona{% endif %}</h2>
+      <section aria-labelledby="architecture-title" class="dossier-section dossier-wide">
+        <h2 id="architecture-title" class="dossier-section-title"><span>02 /</span> {% if page.lang == 'en' %}System overview{% else %}Visión del sistema{% endif %}</h2>
+        {% if site.data.project_visuals[page.project_id] %}{% include projects/architecture.html %}{% endif %}
         <p>{{ page.architecture_text }}</p>
       </section>
     {% endif %}
 
-    <section aria-labelledby="about-title" class="dossier-section">
-      <h2 id="about-title" class="text-2xl mb-6 font-bold">{% if page.lang == 'en' %}Notes{% else %}Notas{% endif %}</h2>
+    <div class="dossier-detail-grid">
+    <section aria-labelledby="about-title" class="dossier-section dossier-narrative">
+      <h2 id="about-title" class="dossier-section-title"><span>03 /</span> {% if page.lang == 'en' %}Engineering notes{% else %}Notas de ingeniería{% endif %}</h2>
       {{ content }}
     </section>
 
@@ -77,7 +91,7 @@ layout: default
         {% endif %}
         {% if meta.license and meta.license != 'NOASSERTION' %}
           <div class="fact-row">
-            <dt>License</dt>
+            <dt>{% if page.lang == 'en' %}License{% else %}Licencia{% endif %}</dt>
             <dd>{{ meta.license }}</dd>
           </div>
         {% endif %}
@@ -93,8 +107,9 @@ layout: default
         {% endif %}
       </dl>
     </aside>
+    </div>
 
-    <section aria-labelledby="resources-title" class="dossier-section">
+    <section aria-labelledby="resources-title" class="dossier-section dossier-wide dossier-resources">
       <h2 id="resources-title" class="text-2xl mb-6 font-bold">{% if page.lang == 'en' %}Resources{% else %}Recursos{% endif %}</h2>
       <ul class="resource-list">
         <li><a href="{{ meta.repository }}" rel="noopener">{{ meta.repository | remove: 'https://github.com/' }} ↗</a></li>
