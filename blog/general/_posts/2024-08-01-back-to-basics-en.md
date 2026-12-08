@@ -42,7 +42,7 @@ As time goes by, I'll add new features. I admit it's pretty
 bare-bones right now, but _hey!_ at least I can start writing without
 having to worry about anything other than the content.
 
-If you're reading this and don't know what I write about, then welcome — and
+If you're reading this and don't know what I write about, then welcome! And
 let me tell you that I like sharing knowledge, opinions and tutorials
 about **Linux, programming, AI, keyboards and technology** in general.
 

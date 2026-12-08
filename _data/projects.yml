@@ -1,4 +1,4 @@
-# Shared project facts — single source of truth for verifiable metadata.
+# Shared project facts: single source of truth for verifiable metadata.
 # Editorial copy (summaries below are legacy until the dossier migration)
 # moves to _projects/ collection docs. Metrics always carry observed_on.
 # Invariant: priority values are unique; ordering = featured band first,
@@ -26,8 +26,8 @@
     - note: CI badge (pre-commit workflow) on master
       url: https://github.com/janoamaral/tokyo-night-tmux/actions/workflows/pre-commit.yml
   summary:
-    es: "Empezó como un tmux que se sintiera mío y terminó siendo un proyecto modular: widgets de Git, red y sesiones, documentación y una estructura pensada para contribuidores."
-    en: "It started as a tmux that felt like mine and ended up a modular project: Git, network, and session widgets, documentation, and a structure built for contributors."
+    es: "Tema para tmux con la paleta de Tokyo Night y widgets configurables de Git, red y sesiones."
+    en: "A tmux theme with the Tokyo Night palette and configurable Git, network, and session widgets."
   metrics:
     stars: 584
     forks: 161
@@ -124,11 +124,11 @@
   license: null
   verified_at: '2026-12-07'
   evidence:
-    - note: GitHub description — Run automatically Node.JS apps in VestaCP
+    - note: "GitHub description: Run automatically Node.JS apps in VestaCP"
       url: https://github.com/logico/vestacp-nodejs
   summary:
-    es: "La escribí para automatizar el despliegue y la operación de apps Node.js sobre VestaCP, la misma clase de infraestructura de hosting que administraba con Lógico."
-    en: "I wrote it to automate deploying and running Node.js apps on VestaCP — the same kind of hosting infrastructure I ran at Lógico."
+    es: "Scripts Shell para automatizar la ejecución de aplicaciones Node.js sobre VestaCP en servidores Linux."
+    en: "Shell scripts to automate running Node.js applications under VestaCP on Linux servers."
   metrics:
     stars: 112
     forks: 65
@@ -147,13 +147,13 @@
   license: GPL-3.0
   verified_at: '2026-12-07'
   evidence:
-    - note: GitHub description — A big (huge) collection of rxvt / xterm terminal themes
+    - note: "GitHub description: A big (huge) collection of rxvt / xterm terminal themes"
       url: https://github.com/janoamaral/Xresources-themes
     - note: License GPL-3.0 detected by GitHub API
       url: https://github.com/janoamaral/Xresources-themes/blob/master/LICENSE
   summary:
-    es: "Colección de temas Xresources que mantengo para rxvt/urxvt y xterm: configuración de terminal Unix lista para reutilizar."
-    en: "A collection of Xresources themes I maintain for rxvt/urxvt and xterm: reusable Unix terminal configuration."
+    es: "Colección de temas Xresources para rxvt/urxvt y xterm, con archivos de configuración para reutilizar y modificar."
+    en: "A collection of Xresources themes for rxvt/urxvt and xterm, with configuration files to reuse and modify."
   metrics:
     stars: 318
     forks: 37
@@ -172,7 +172,7 @@
   license: null
   verified_at: '2026-12-07'
   evidence:
-    - note: README is scope-honest — Next.js 16 + TypeScript foundation, Neon Postgres + Prisma 7, Auth0 base, plate loading calculator as first slice, unit tests
+    - note: "README scope: Next.js 16 + TypeScript foundation, Neon Postgres + Prisma 7, Auth0 base, plate loading calculator as first slice, unit tests"
       url: https://github.com/janoamaral/GymBro#readme
   summary:
     es: "Aplicación web mobile-first para registrar entrenamientos; base Next.js + TypeScript con calculadora de cargas como primer módulo."
@@ -210,11 +210,11 @@
   evidence:
     - note: GitHub archived flag verified true on 2026-12-07 (archived repos are read-only)
       url: https://github.com/logico/typewriter
-    - note: Description — iA Writer inspired color scheme with support for vim, airline, lightline, tmux and urxvt/xterm
+    - note: "Description: iA Writer inspired color scheme with support for vim, airline, lightline, tmux and urxvt/xterm"
       url: https://github.com/logico/typewriter#readme
   summary:
-    es: Familia visual inspirada en iA Writer que armé para Vim, tmux y terminales. Hoy está archivada; la dejo pública porque sigue siendo parte del recorrido.
-    en: A visual family inspired by iA Writer that I built for Vim, tmux, and terminals. It is archived now; I keep it public because it is still part of the journey.
+    es: Familia de temas inspirada en iA Writer para Vim, tmux y terminales. El repositorio principal está archivado.
+    en: A family of themes inspired by iA Writer for Vim, tmux, and terminals. The main repository is archived.
   metrics:
     stars: 156
     forks: 10

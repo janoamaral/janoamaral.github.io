@@ -17,7 +17,7 @@ capabilities:
   - title: Base reproducible
     description: Ubuntu LTS como sistema base con toolchain común para Node.js, TypeScript y Go, reconstruible de forma rápida.
   - title: Persistencia controlada
-    description: Usuario de desarrollo no-root y home persistente al usar Coder — repositorios, configuración y caches sobreviven al rebuild.
+    description: Usuario de desarrollo no-root y home persistente al usar Coder. Los repositorios, la configuración y los caches se conservan al recrear el workspace.
   - title: Herramientas de terminal
     description: Zsh, GNU Screen, zoxide, fzf, Neovim y ripgrep incluidos, con screen orientado a sesiones remotas persistentes vía SSH.
 architecture_text: >-
@@ -30,36 +30,24 @@ architecture_text: >-
 published: true
 ---
 
-ENIAC es mi respuesta a un problema que atravesé varias veces: el día que
-una máquina de desarrollo se rompe —o simplemente la cambio— reconstruir
-el entorno cuesta más que el hardware.
+Hace un tiempo empecé a mover mi entorno de desarrollo a un servidor
+remoto. Quería conectarme desde distintas máquinas y que los procesos
+siguieran corriendo aunque apagara la notebook. Primero probé Coder en una
+máquina virtual, fui ajustando la configuración y de ahí salió ENIAC.
 
-La idea central es separar lo que debe ser idéntico de lo que debe
-sobrevivir. Lo idéntico —Ubuntu LTS, Node.js, TypeScript, Go, Neovim, Zsh,
-git, fzf, zoxide— vive en una imagen Docker reproducible que se reconstruye
-igual en cualquier máquina. Lo que debe sobrevivir —repositorios,
-configuración, caches, historial— vive en un home persistente que Coder
-monta en cada workspace. El usuario de desarrollo no es root: la imagen
-queda siendo una capa desechable y el trabajo una capa durable.
+La base es Ubuntu LTS dentro de una imagen Docker, con Node.js, TypeScript,
+Go, Neovim, Zsh y las herramientas de terminal. Coder crea el workspace y
+monta un home persistente donde quedan los repositorios, la configuración
+y el historial. Eso permite recrear el contenedor sin volver a preparar
+todo el entorno de trabajo.
 
-Detalles que parecen menores y no lo son: GNU Screen está incluido
-principalmente para sostener sesiones remotas persistentes al conectarse a
-Coder por SSH, porque una conexión que se corta no debería cortar el
-trabajo; fd se expone como /usr/local/bin/fd porque Ubuntu lo instala como
-fdfind y las herramientas esperan el nombre convencional. Esa clase de
-ajustes es la diferencia entre un entorno reproducible y un entorno que se
-siente reproducible.
+Las herramientas de IA van por separado. Codex, OpenCode y compañía
+cambian demasiado rápido como para meter cada actualización en la imagen
+base. Se administran en el home, mientras el sistema y la toolchain
+mantienen su propio ritmo de actualización.
 
-Una decisión deliberada: el tooling de IA —Codex, OpenCode, Ponytail,
-CodeGraph, OpenSpec— se administra separado de la imagen base, en el home
-persistente. Las herramientas de IA cambian rápido; la base del sistema no
-debería recompilarse cada vez que una de ellas actualiza. Mantener la
-imagen mínima y estable hace que rebuild sea una operación de minutos, no
-una decisión arquitectónica.
-
-Trabajo así todos los días: la terminal local es cada vez más un cliente
-liviano y el workspace real vive remoto. ENIAC es la pieza que hace que eso
-sea una ventaja —puedo destruir y recrear el entorno sin miedo— en lugar de
-un punto único de fallo. Es infraestructura personal tratada con el mismo
-criterio que la infraestructura de producción: capas claras, estado
-separado, reconstrucción barata.
+Trabajar así también tiene sus vueltas: la latencia se siente al escribir,
+el servidor tiene un costo mensual y hay que mantenerlo. En mi caso, poder
+dejar procesos corriendo aunque se corte internet o la energía hace una
+diferencia importante. Conté las pruebas, los costos y esas decisiones en
+[el post sobre mi workstation]({% post_url blog/general/2026-09-11-my-workstation-is-becoming-a-dumb-terminal-and-thats-a-good-thing %}).

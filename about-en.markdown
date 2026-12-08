@@ -1,7 +1,7 @@
 ---
 layout: page
 lang: en
-title: About me — Alejandro Amaral
+title: About me | Alejandro Amaral
 eyebrow: Alejandro Amaral / Jano
 description: Tech Lead, hands-on systems architect, and tool builder. I work remotely from Bolívar, Argentina.
 permalink: /en/about/
@@ -10,7 +10,7 @@ translation: /about/
 
 ## From the rack to the bidder
 
-I'm Alejandro — Jano to almost everyone. I started out building networks, servers, and support; later I wrote the software that ran on top of them; today I lead the architecture of a real-time programmatic advertising platform. That path is my edge: I know what happens beneath every abstraction because, at some point, I installed it myself.
+I'm Alejandro, Jano to almost everyone. I started out building networks, servers, and support; later I wrote the software that ran on top of them; today I lead the architecture of a real-time programmatic advertising platform. That path is my edge: I know what happens beneath every abstraction because, at some point, I installed it myself.
 
 Over more than 15 years I've been the founder of my own software company, the technical lead for a municipality of four cities, and a Tech Lead in AdTech. The pattern repeats: I take an uncomfortable constraint (budget, latency, data that can't leave the network, a legacy system nobody wants to touch) and turn it into a technical decision that can be defended, without rewriting what doesn't need rewriting.
 

@@ -61,7 +61,7 @@ current state, author contribution.
 Rules:
 
 - `published: false` dossiers are excluded from the paginated index and must not be linked from anywhere public (draft control per spec).
-- **YAML pitfall (learned the hard way):** a `colon+space` inside an unquoted plain scalar (e.g. `description: ... for pipes: resolves ...`) silently breaks front matter parsing — Jekyll renders the doc as data-less raw content at the collection template URL and prints no warning. Keep `: ` out of plain scalars; use em dashes, semicolons, or quote the string. `>-` block scalars (summaries, `architecture_text`) tolerate colons.
+- **YAML pitfall (learned the hard way):** a `colon+space` inside an unquoted plain scalar (e.g. `description: ... for pipes: resolves ...`) silently breaks front matter parsing. Jekyll renders the doc as data-less raw content at the collection template URL and prints no warning. Keep `: ` out of plain scalars; use sentences, semicolons, or quote the string. `>-` block scalars (summaries, `architecture_text`) tolerate colons. Follow `docs/editorial-voice.md` for project copy.
 - `priority` in a collection doc MUST equal the shared-data `priority` — the schema depends on it for deterministic pagination.
 - Claims in `capabilities`, `architecture_text`, and body must be traceable to `evidence` in Layer 1 or to the repo README; unverifiable claims are removed, not softened.
 - Conceptual (non-screenshot) heroes must set `kind: concept`; never present generated or conceptual images as real captures.

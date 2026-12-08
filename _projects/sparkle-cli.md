@@ -17,7 +17,7 @@ capabilities:
   - title: Puente Ollama
     description: Conversación con modelos locales vía HTTP nativo, con sesión en memoria y comandos slash.
   - title: Modo directo
-    description: Modo no interactivo para scripts y pipes — resuelve slash commands, espera la respuesta y imprime solo el resultado final en stdout.
+    description: Modo no interactivo para scripts y pipes. Resuelve slash commands, espera la respuesta y escribe solo el resultado final en stdout.
   - title: Integración Zsh
     description: El comando generado se devuelve al flujo de Zsh con ZLE habilitado, sin salir de la terminal.
 architecture_text: >-
@@ -32,36 +32,22 @@ architecture_text: >-
 published: true
 ---
 
-Sparkle CLI nació de una fricción concreta: usar modelos locales durante el
-trabajo en la terminal obligaba a cambiar de contexto —abrir un navegador,
-perder el historial del shell, copiar y pegar de vuelta— justo en el
-momento en que uno está razonando sobre un comando.
+Sparkle CLI junta dos cosas que aparecen bastante en mi entorno: Zsh y
+Ollama. Es una TUI escrita en Go con Bubble Tea para conversar con un
+modelo desde la terminal. La sesión queda en memoria y la conexión con
+Ollama se hace por HTTP, tanto si corre en la misma máquina como en un
+servidor remoto.
 
-La premisa del proyecto es mínima: asistencia de IA sin salir de la shell.
-Es una TUI escrita en Go con Bubble Tea que habla con Ollama por HTTP
-nativo, mantiene la sesión en memoria y soporta comandos slash para
-operar sin dejar el teclado. La pieza que más uso es la integración con
-Zsh: cuando el modelo propone un comando, sparkle-cli lo devuelve al flujo
-del shell para editarlo o ejecutarlo ahí mismo.
+La integración con Zsh permite devolver el comando generado a la línea de
+edición. Ahí lo podés revisar, modificar y ejecutar. Es un detalle útil
+cuando la consulta termina en un comando que querés seguir trabajando
+desde la shell.
 
-Además del modo interactivo existe un modo directo pensado para scripts y
-pipes: espera la respuesta completa del modelo, descarta el razonamiento
-visible y escribe solo el resultado final en stdout. Con -m normal y -m
-reasoning se elige si se quiere la respuesta directa o el modo de
-razonamiento. Ese doble modo —interactivo para personas, directo para
-máquinas— es lo que convierte un experimento de TUI en una herramienta
-componible con el resto de Unix.
+También tiene un modo directo para scripts y pipes. Espera la respuesta
+completa y escribe el resultado final en stdout, sin el razonamiento
+visible. Así podés usarlo sin abrir una conversación interactiva cada vez.
 
-Una honestidad que quiero mantener visible: el README lo declara como un
-proyecto personal hecho 100% con asistencia de IA, construido para divertirse
-y para servir al flujo diario. Me interesa esa transparencia —describe
-exactamente cómo se hizo y no le quita valor a las decisiones de diseño: la
-arquitectura de sesión, el protocolo elegido y el modo directo son
-ingeniería deliberada.
-
-El resto es disciplina de herramienta real: configuración XDG con ejemplo
-listo para copiar, documentación de usuario completa en USER_DOCS/ —diez
-documentos que cubren desde la instalación hasta el flujo de búsqueda—,
-licencia MIT y un sitio de documentación propio. Los modelos corren local
-con Ollama: nada de la sesión sale de la máquina salvo que el servidor se
-configure remoto, y eso es una decisión del usuario, no del tool.
+Lo construí con asistencia de IA, como experimento personal. La
+configuración sigue las rutas XDG y en `USER_DOCS/` están las guías de
+instalación, comandos y búsqueda. Si querés probarlo, ese es el lugar
+para empezar.

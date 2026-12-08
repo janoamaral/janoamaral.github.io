@@ -48,7 +48,7 @@ myth is probably what delayed the migration the most, because I don't like wasti
 on things that aren't worth it. I'll talk about stability later on.
 
 After watching a couple of videos about
-installing Arch — and [Omarchy](https://omarchy.org) in particular — I realized it isn't very
+installing Arch (and [Omarchy](https://omarchy.org) in particular), I realized it isn't very
 different from installing Debian. I don't use Omarchy, but the base
 installation of the operating system is the same. Here's how to install it in case
 you want to give it a try.

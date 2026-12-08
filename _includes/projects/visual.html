@@ -8,7 +8,7 @@
   {% endcase %}
 {% endif %}
 <svg class="dossier-drawing" viewBox="0 0 640 440" role="img" aria-labelledby="hero-visual-title hero-visual-desc" xmlns="http://www.w3.org/2000/svg">
-  <title id="hero-visual-title">{{ page.title | escape }} — {% if page.lang == 'en' %}conceptual illustration{% else %}ilustración conceptual{% endif %}</title>
+  <title id="hero-visual-title">{{ page.title | escape }}: {% if page.lang == 'en' %}conceptual illustration{% else %}ilustración conceptual{% endif %}</title>
   <desc id="hero-visual-desc">{{ visual[page.lang] | escape }}</desc>
   <defs>
     <pattern id="hero-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="currentColor" stroke-opacity=".09"/></pattern>

@@ -1424,7 +1424,7 @@ video {
   .dossier-hero figcaption { font-size: 0.65rem; }
 }
 
-/* LOCAL AI badge — technical green outline, never the brand orange */
+/* LOCAL AI badge: technical green outline, never the brand orange */
 .tag {
   display: inline-block;
   margin-left: 0.5rem;

@@ -15,15 +15,15 @@ permalink: /proyectos/pseudo-coder/
 translation: /en/projects/pseudo-coder/
 capabilities:
   - title: Captura visual no bloqueante
-    description: Selecciones en modo visual —v, V y Ctrl-v— procesadas de forma asíncrona, con un spinner flotante junto al cursor mientras el backend responde.
+    description: Selecciones en modo visual (v, V y Ctrl-v) procesadas de forma asíncrona, con un spinner flotante junto al cursor mientras el backend responde.
   - title: Backends modulares
     description: Ollama como backend local, Copilot CLI vía gh, y cualquier endpoint compatible con OpenCode; se elige por configuración.
   - title: Ediciones atómicas
-    description: El prompt exige respuestas en código crudo y el reemplazo se aplica con undojoin, determinista y reversible con un solo undo.
+    description: El prompt pide código sin formato Markdown y el reemplazo se agrupa con undojoin para poder deshacerlo con un solo undo.
 architecture_text: >-
   pseudo-coder.nvim vive dentro de Neovim como plugin en Lua. La selección
   en modo visual se captura como pseudocódigo; el plugin arma un prompt que
-  exige código crudo —sin fences de markdown— y lo envía al backend
+  pide código sin bloques de Markdown y lo envía al backend
   configurado: Ollama local, Copilot CLI con gh copilot suggest, o un
   endpoint compatible con OpenCode. La respuesta se aplica como edición
   atómica del buffer con undojoin, mientras un spinner flotante informa el
@@ -32,35 +32,21 @@ architecture_text: >-
 published: true
 ---
 
-Pseudo Coder ataca una fricción que conozco bien: durante el diseño de una
-función escribo pseudocódigo —la lógica ya está resuelta en mi cabeza— y el
-paso a código real es mecánico pero interrumpe el razonamiento. Ese salto
-de contexto es exactamente donde se pierde el hilo.
+La idea de Pseudo Coder es bastante puntual: escribir pseudocódigo en
+Neovim, seleccionarlo y pedirle a un modelo que lo convierta en código.
+Todo desde el mismo buffer.
 
-El plugin hace lo mínimo indispensable y lo hace bien: capturás la selección
-de pseudocódigo en modo visual, ejecutás :PseudoCoderTranslate y la
-selección se reemplaza por el código implementado. Dos decisiones de diseño
-importan más que la traducción en sí.
+Para usarlo seleccionás el texto en modo visual y ejecutás
+`:PseudoCoderTranslate`. El plugin arma el prompt y hace la consulta de
+forma asíncrona. Mientras espera, muestra un spinner junto al cursor y
+el editor sigue respondiendo.
 
-La primera: no bloquear el editor. La petición al LLM es asíncrona y un
-spinner flotante junto al cursor informa que el trabajo está en curso;
-seguís editando mientras tanto. Un plugin que congela Neovim cada vez que
-consulta un modelo no es una herramienta, es un obstáculo.
+El prompt pide código sin bloques de Markdown ni explicaciones alrededor,
+porque la respuesta va a reemplazar la selección. El cambio se agrupa con
+`undojoin`: si el resultado no sirve, podés volver atrás con un undo y
+ajustar el pseudocódigo antes de intentarlo otra vez.
 
-La segunda: la respuesta entra al buffer como edición atómica. El prompt
-exige código crudo —sin fences de markdown ni explicaciones alrededor— y el
-reemplazo usa undojoin, así que si la traducción no me convence, un solo
-undo restaura el pseudocódigo original. Determinismo y reversibilidad:
-condiciones mínimas para que un asistente de IA sea confiable en un editor.
-
-Los backends son modulares por una razón práctica: el valor está en el
-flujo, no en el proveedor. Con Ollama el modelo corre local en la propia
-máquina; con Copilot CLI se usa gh copilot suggest; y cualquier endpoint
-compatible con OpenCode sirve como tercera vía. Cambiar de backend es
-configuración, no refactor.
-
-Es un proyecto joven y lo presento como lo que es: la primera iteración de
-una idea que uso en mi propio flujo. Sin licencia declarada todavía, con
-desarrollo en la rama develop. Como experimento de local AI aplicado al
-editor, me interesa más que funcione honestamente —selección clara, respuesta
-cruda, undo inmediato— que prometer features que todavía no existen.
+Está escrito en Lua y permite elegir el backend por configuración.
+Ollama es la opción para usar modelos locales; también hay integraciones
+con Copilot CLI y endpoints compatibles con OpenCode. El comando dentro
+del editor sigue siendo el mismo.

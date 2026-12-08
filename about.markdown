@@ -2,7 +2,7 @@
 layout: page
 lang: es
 translation: /en/about/
-title: Sobre mí — Alejandro Amaral
+title: Sobre mí | Alejandro Amaral
 eyebrow: Alejandro Amaral / Jano
 description: Tech Lead, arquitecto de sistemas hands-on y constructor de herramientas. Trabajo en remoto desde Bolívar, Argentina.
 permalink: /about/

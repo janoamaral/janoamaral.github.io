@@ -6,9 +6,8 @@ locale: en
 title: Xresources Themes
 tagline: Reusable color systems for Unix terminals.
 summary: >-
-  A big collection of Xresources themes for rxvt, urxvt, and xterm —
-  ready-to-reuse terminal configuration, maintained since 2017 and published
-  under GPL-3.0.
+  A collection of Xresources themes for rxvt, urxvt, and xterm.
+  Terminal configuration files to reuse and modify, published under GPL-3.0.
 category: visual-themes
 priority: 50
 permalink: /en/projects/xresources-themes/
@@ -17,41 +16,26 @@ capabilities:
   - title: Extensive collection
     description: A broad catalog of color schemes ready to apply to your terminal configuration.
   - title: Classic terminals
-    description: Built for rxvt, urxvt, and xterm — the X ecosystem terminals that remain a Unix standard.
+    description: Configurations for rxvt, urxvt, and xterm within the X ecosystem.
   - title: Direct reuse
-    description: Every theme is a resource file loaded with xrdb — no dependencies, no build steps.
+    description: Each theme is a resource file loaded with xrdb, without a build step.
 architecture_text: >-
-  The mechanism is the classic X one — a resource file declares the palette,
-  xrdb loads it into the X server, and every new terminal inherits those
-  values without touching its own configuration. A single text file defines
-  the terminal's complete color system — foreground, background, the sixteen
-  ANSI colors, and cursor attributes.
+  A resource file declares the palette and xrdb loads it into the X server.
+  Terminals that query those resources use the foreground, background,
+  ANSI color, and cursor values defined in the file.
 published: true
 ---
 
-Xresources Themes is the oldest project I still keep public, and that is
-exactly why I like showing it — it is an honest record of how I worked
-before "dotfiles" became a category with frameworks of its own.
+I used X11 desktops for years, moving through i3, dwm, and bspwm.
+Customizing the terminal was part of setting up that environment.
+Xresources Themes collects color schemes for rxvt, urxvt, and xterm
+in reusable configuration files.
 
-The problem was simple and still is — every X terminal reads its palette
-from the same server resource, and having thirty tested schemes ready to
-load meant being able to change the workstation's mood in seconds. rxvt and
-xterm have no theme manager and no marketplace — they have a text file and
-a command. That sobriety is part of the design.
+It uses the Xresources mechanism: a file declares the colors and `xrdb`
+loads the resources into the X server. Terminals that query those
+resources use the values. Changing a palette means editing text:
+foreground, background, and ANSI colors.
 
-The collection grew because I used it — every theme was born from a real
-session, a contrast I tested for weeks, a palette someone asked for. When
-my own file became useful to others, it became a public repository under
-GPL-3.0 — chosen deliberately so derivatives would have to be shared too.
-
-It still receives stars years after its last commit, and that says
-something I value — well-made Unix tools age differently. A 2017 resource
-file loads today exactly the way it did then — no deprecations, no
-migrations, no breaking changes. There is a design lesson in there that I
-apply to everything else I build — simple surfaces outlast.
-
-For this catalog, the project proves two concrete things — that I understand
-the X/Unix ecosystem at its most fundamental layer, the server resources,
-and that I can keep something public for almost a decade — without
-abandoning it, without letting it rot — even after the world moved on to
-configuration frameworks I myself use elsewhere today.
+You can use a theme as it comes or take it as a starting point and
+adjust the values. The collection is published under GPL-3.0, with
+the files available in the repository.

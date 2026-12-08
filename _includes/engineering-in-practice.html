@@ -1,5 +1,5 @@
 {% comment %}
-  Engineering in Practice — hero module.
+  Engineering in Practice: hero module.
   Content source: _data/engineering_cases.yml (single source of truth).
   Progressive enhancement: all four panels render at build time; case 01 is
   visible without JavaScript, the tablist stays hidden until the inline script
@@ -78,7 +78,7 @@
       }
       if (live) {
         var prefix = document.documentElement.lang === 'en' ? 'Case ' : 'Caso ';
-        live.textContent = prefix + pad(tabs.indexOf(tab) + 1) + ' / ' + pad(tabs.length) + ' — ' + tab.textContent;
+        live.textContent = prefix + pad(tabs.indexOf(tab) + 1) + ' / ' + pad(tabs.length) + ': ' + tab.textContent;
       }
       if (focus) tab.focus();
     }
