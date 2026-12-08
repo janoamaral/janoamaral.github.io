@@ -23,9 +23,6 @@ pagination:
 
 
 {% if paginator.total_posts > 0 %}
-<p class="meta">
-  {{ paginator.total_posts }} {% if paginator.total_posts == 1 %}ficha publicada{% else %}fichas publicadas{% endif %}{% if paginator.total_pages > 1 %} · página {{ paginator.page }} de {{ paginator.total_pages }}{% endif %}
-</p>
 <div class="project-grid">
   {% for project in paginator.posts %}
     {% include projects/card.html project=project heading_level=2 %}

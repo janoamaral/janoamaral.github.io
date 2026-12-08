@@ -58,6 +58,8 @@ Audit date: 2026-12-07. Branch: `feat/projects-engineering-dossiers`.
 
 Method: GitHub API + authenticated `gh api` (pagination complete for `janoamaral` user and `logico` org, non-fork public repos). README evidence captured for the four priority projects and GymBro. Review date: **2026-12-07**. No private repositories were accessed.
 
+**Catalog status (2026-12-07):** all 8 approved projects now have published bilingual dossiers (ES+EN) in `_projects/`, ordered by owner-confirmed priority; pagination is live (6 per page → 2 pages).
+
 ### Editorial priorities (owner-confirmed)
 
 Order: `tokyo-night-tmux` > `eniac-dev-environment` > `sparkle-cli` > `pseudo-coder` > rest (curator discretion).
@@ -124,4 +126,34 @@ Cross-language: ES and EN behave symmetrically in every scenario; language switc
 2. **Canonical `index.html` suffix (preexisting):** paginate-v2 page URLs carry `index.html`, leaking into canonical/og:url. Fix: strip `index.html` in `social-article-header.html` — improves blog canonicals too.
 3. **`paginator.total_docs` does not exist** in jekyll-paginate-v2 3.0.0 — the correct drop key is `total_posts`.
 4. **YAML `colon+space` in plain scalars** silently breaks front matter parsing (no build warning) — docs render data-less at the collection fallback URL.
+
+## Part 4 — Responsive / accessibility verification and pending items
+
+### Verification method and outcomes
+
+- **Build**: `bundle exec jekyll build` clean (0 warnings) with the full 8-project catalog, both languages.
+- **Screenshots generated for owner review** (headless Firefox, per spec viewports): index and two dossiers (tokyo-night-tmux, sparkle-cli) at 320/375/768/1024/1440px — 15 PNGs under `/tmp/opencode/shots/` (index-* and dossier-*). Copy them into the repo deliverable before opening the PR.
+- **Static overflow analysis** (programmatic, in lieu of an image-reading browser pass):
+  - No fixed pixel widths in dossier CSS blocks (the only `width` matches are `max-width` media queries).
+  - All grids use `minmax(0, …)` (overflow-safe); content columns collapse to one at 767px, matching the site's breakpoint family (540/767/900).
+  - No `<pre>`, `<table>`, or sized images in any dossier; no uncontrolled wide content. Defensive `overflow-wrap: anywhere` added to resource links for long repo URLs at 320px.
+  - Breadcrumb and dossier actions wrap (`flex-wrap`).
+- **Accessibility (verified in rendered HTML)**: single link per card (no nested links), global `:focus-visible` outline, `aria-current="page"` on pagination and breadcrumb, localized `aria-label`s (nav, breadcrumb, technologies, pagination), heading hierarchy h1→h2→h3, `prefers-reduced-motion` global guard added, skip-link inherited from default layout, no hover-only content (all dossier information is static).
+
+### Decisions taken (documented divergences from the spec)
+
+1. **Index templates renamed** `projects.markdown` → `projects.html` (and `-en`): the pagination templates needed distinct file handling; content is pure Liquid with no markdown prose, and `.html` matches the site's own convention (`blog/index.html`).
+2. **`path:` front matter added to all four pagination templates** (blog ES/EN included) to fix a Jekyll Liquid-cache collision that made every paginated page render the first template's body. This also fixed a preexisting production bug (`/en/blog/` rendering the ES blog body).
+3. **Canonical cleanup** (`index.html` suffix stripped) in the shared social header — affects blog canonicals too, as a justified global fix.
+4. **GymBro published with scope-honest copy** (foundation + plate calculator per README; 5/3/1 framed as design inspiration per repo description, not as implemented automation).
+5. **Typewriter archived state shown** — it is a verified GitHub fact (flag archived:true), not an invented status; it does not conflict with the "all projects active unless stated" rule, which governs invented states.
+6. **Hero visuals deferred**: no image assets exist yet, so cards and dossiers use the spec-approved typographic placeholder. No synthetic screenshots or generated art were introduced.
+
+### Pending editorial validations (owner review required)
+
+- Review the 15 screenshots (or run a browser pass) to confirm visual composition expectations.
+- GymBro: confirm the dossier copy matches what you want to say publicly about its current state.
+- Candidates awaiting your decision (recorded in Part 2): `H-1`, `syntactic`, `tmux-configurator`.
+- Hero assets + og:image per dossier: to be produced/licensed per spec §7 before public launch; social images currently fall back to the site default.
+- The spec's "Señal 01" reference image could not be retrieved in this session (external link); the dossier visual language was implemented from the written spec's SIGNAL/01 description only.
 
